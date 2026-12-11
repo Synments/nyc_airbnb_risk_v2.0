@@ -42,9 +42,12 @@ split:
   cv_folds: 5
 
 evaluation:
-  # 將於階段 1 (01-03) 鎖定主要與輔助評估指標
-  primary_metric: null
-  secondary_metrics: []
+  #階段 1 (01-03) 事前鎖定之主要與輔助評估指標
+  primary_metric: "pr_auc"
+  secondary_metrics:
+  - "brier_score"
+  - "roc_auc"
+  threshold_optimization_bias: "recall_oriented_f_beta"
 
 modeling:
   # 決策門檻 tau 將於階段 4 (04-04) 驗證集完成校準後鎖定
