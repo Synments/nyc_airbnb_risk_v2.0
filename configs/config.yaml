@@ -1,39 +1,40 @@
 # ============================================================
-# 專案集中式組態檔 (ML Universal SOP v3.0 - 00-03 / 01-01)
-# 原則：路徑一律使用跨平臺相對路徑；所有影響實驗結果的參數集中管理
+# 專案：nyc_airbnb_risk_v2.0
+# 說明：ML Universal SOP v3.0 集中式組態檔 (嚴禁寫死本機絕對路徑)
 # ============================================================
 
 project:
   name: "nyc_airbnb_risk_v2.0"
-  topic: "無評分與新上架房源品質風險預測"
-  sop_version: "v3.0"
+  title: "無評分與新上架房源品質風險預測"
+  stage: "stage_1_locked"
 
 reproducibility:
-  # 全域隨機種子 (嚴禁將隨機種子當作超參數反覆挑選最高分)
+  # 卡片 00-03：全域單一隨機種子 (固定重現用，嚴禁當作超參數挑選)
   random_seed: 42
 
 compute:
-  # 本機硬體：4 邏輯核心 / 8 GB RAM，預設保留 2 核心給作業系統與 IDE
+  # 依據本機 4 邏輯核心 / 8 GB RAM 設定安全上限，保留 2 核心維持系統穩定
   n_jobs: 2
 
 paths:
+  # 所有路徑皆為相對於專案根目錄之跨平臺路徑 (由 src/utils.py 透過 pathlib 解析)
   raw_data: "data/raw/new_york_listings_2024.csv"
   processed_dir: "data/processed"
-  test_sealed_dir: "data/processed/test_sealed"
   artifacts_dir: "artifacts"
-  outputs_dir: "outputs"
   figures_dir: "outputs/figures"
-  docs_dir: "docs"
 
 data:
-  # 階段 1 (01-01) 已鎖定之任務類型與目標變數數學定義
+  # 階段 1 (01-01) 鎖定之任務類型與目標變數定義
   task_type: "binary_classification"
   target_col: "is_high_risk"
   risk_rating_threshold: 4.5
-  # 原始評分欄位名稱、群組鍵與時間欄位將於階段 2 資料健檢時確認並回填
-  raw_rating_col: null
-  group_col: null
-  time_col: null
+  # 階段 1 (01-02) 預先鎖定房東識別碼為群組隔離鍵 (確切欄位名待階段 2 資料健檢核對)
+  group_col: "tbd_host_id_in_stage2"
+  # 階段 1 (01-02 / 01-04) 排除欄位清單骨架 (確切英文欄位名將於階段 2 資料健檢填入鎖定)
+  excluded_columns_skeleton:
+    target_source_cols: []
+    post_t0_leakage_cols: []
+    identifier_cols: []
 
 split:
   # 初始預設切分比例與交叉驗證折數 (將於階段 2 結構偵察後最終定案)
@@ -42,11 +43,11 @@ split:
   cv_folds: 5
 
 evaluation:
-  #階段 1 (01-03) 事前鎖定之主要與輔助評估指標
+  # 階段 1 (01-03) 事前鎖定之主要與輔助評估指標
   primary_metric: "pr_auc"
   secondary_metrics:
-  - "brier_score"
-  - "roc_auc"
+    - "brier_score"
+    - "roc_auc"
   threshold_optimization_bias: "recall_oriented_f_beta"
 
 modeling:
