@@ -1,0 +1,47 @@
+# ============================================================
+# 專案集中式組態檔 (ML Universal SOP v3.0 - 00-03)
+# 原則：路徑一律使用跨平臺相對路徑；所有影響實驗結果的參數集中管理
+# ============================================================
+
+project:
+  name: "nyc_airbnb_risk_v2.0"
+  topic: "無評分與新上架房源品質風險預測"
+  sop_version: "v3.0"
+
+reproducibility:
+  # 全域隨機種子 (嚴禁將隨機種子當作超參數反覆挑選最高分)
+  random_seed: 42
+
+compute:
+  # 本機硬體：4 邏輯核心 / 8 GB RAM，預設保留 2 核心給作業系統與 IDE
+  n_jobs: 2
+
+paths:
+  raw_data: "data/raw/new_york_listings_2024.csv"
+  processed_dir: "data/processed"
+  test_sealed_dir: "data/processed/test_sealed"
+  artifacts_dir: "artifacts"
+  outputs_dir: "outputs"
+  figures_dir: "outputs/figures"
+  docs_dir: "docs"
+
+data:
+  # 以下欄位將於階段 1 (問題形式化) 與階段 2 (資料健檢) 鎖定後回填
+  target_col: null
+  group_col: null
+  time_col: null
+
+split:
+  # 初始預設切分比例與交叉驗證折數 (將於階段 2 結構偵察後最終定案)
+  strategy: "tbd_in_stage2"
+  test_size: 0.2
+  cv_folds: 5
+
+evaluation:
+  # 將於階段 1 (01-03) 鎖定主要與輔助評估指標
+  primary_metric: null
+  secondary_metrics: []
+
+modeling:
+  # 決策門檻 tau 將於階段 4 (04-04) 驗證集完成校準後鎖定
+  decision_threshold: null
