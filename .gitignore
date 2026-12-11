@@ -1,0 +1,22 @@
+# ==========================================
+# 專案：nyc_airbnb_risk_v2.0
+# 說明：ML Universal SOP v3.0 (00-01) 必要排除清單
+# ==========================================
+
+# 1. 原始資料與衍生處理資料 (嚴格隔離，不推上 GitHub)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# 2. 虛擬環境與 Python 快取
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 3. 機密憑證與系統殘檔
+.env
+.DS_Store
+Thumbs.db
