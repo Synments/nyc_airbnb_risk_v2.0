@@ -1,0 +1,112 @@
+[
+  {
+    "Tier": "Tier 1A",
+    "Model": "Dummy (most_frequent)",
+    "PR_AUC_Mean": 0.14,
+    "PR_AUC_SD": 0.0001,
+    "PR_AUC_CI95": "[0.1398, 0.1401]",
+    "PR_AUC_CI_Low": 0.1398,
+    "PR_AUC_CI_High": 0.1401,
+    "Brier_Mean": 0.14,
+    "Brier_SD": 0.0001,
+    "ROC_AUC_Mean": 0.5,
+    "ROC_AUC_SD": 0.0,
+    "Acc_Mean": 0.86,
+    "Acc_SD": 0.0001,
+    "Fold_PR_AUCs": [
+      0.14,
+      0.14,
+      0.14,
+      0.1398,
+      0.14
+    ]
+  },
+  {
+    "Tier": "Tier 1B",
+    "Model": "Dummy (prior)",
+    "PR_AUC_Mean": 0.14,
+    "PR_AUC_SD": 0.0001,
+    "PR_AUC_CI95": "[0.1398, 0.1401]",
+    "PR_AUC_CI_Low": 0.1398,
+    "PR_AUC_CI_High": 0.1401,
+    "Brier_Mean": 0.1204,
+    "Brier_SD": 0.0001,
+    "ROC_AUC_Mean": 0.5,
+    "ROC_AUC_SD": 0.0,
+    "Acc_Mean": 0.86,
+    "Acc_SD": 0.0001,
+    "Fold_PR_AUCs": [
+      0.14,
+      0.14,
+      0.14,
+      0.1398,
+      0.14
+    ]
+  },
+  {
+    "Tier": "Tier 2",
+    "Model": "Heuristic Rules (3 rules)",
+    "PR_AUC_Mean": 0.2179,
+    "PR_AUC_SD": 0.0257,
+    "PR_AUC_CI95": "[0.1860, 0.2499]",
+    "PR_AUC_CI_Low": 0.186,
+    "PR_AUC_CI_High": 0.2499,
+    "Brier_Mean": 0.1156,
+    "Brier_SD": 0.0013,
+    "ROC_AUC_Mean": 0.6415,
+    "ROC_AUC_SD": 0.0138,
+    "Acc_Mean": 0.86,
+    "Acc_SD": 0.0001,
+    "Fold_PR_AUCs": [
+      0.202,
+      0.2024,
+      0.2009,
+      0.2236,
+      0.2607
+    ]
+  },
+  {
+    "Tier": "Tier 3A",
+    "Model": "LogReg Base (25d, 03-03)",
+    "PR_AUC_Mean": 0.2707,
+    "PR_AUC_SD": 0.0494,
+    "PR_AUC_CI95": "[0.2093, 0.3320]",
+    "PR_AUC_CI_Low": 0.2093,
+    "PR_AUC_CI_High": 0.332,
+    "Brier_Mean": 0.1135,
+    "Brier_SD": 0.0029,
+    "ROC_AUC_Mean": 0.6804,
+    "ROC_AUC_SD": 0.0146,
+    "Acc_Mean": 0.8615,
+    "Acc_SD": 0.0052,
+    "Fold_PR_AUCs": [
+      0.2554,
+      0.2363,
+      0.2272,
+      0.2845,
+      0.3499
+    ]
+  },
+  {
+    "Tier": "Tier 3B",
+    "Model": "LogReg FE (37d, 03-06)",
+    "PR_AUC_Mean": 0.27,
+    "PR_AUC_SD": 0.0431,
+    "PR_AUC_CI95": "[0.2165, 0.3236]",
+    "PR_AUC_CI_Low": 0.2165,
+    "PR_AUC_CI_High": 0.3236,
+    "Brier_Mean": 0.1134,
+    "Brier_SD": 0.0025,
+    "ROC_AUC_Mean": 0.6848,
+    "ROC_AUC_SD": 0.0112,
+    "Acc_Mean": 0.8614,
+    "Acc_SD": 0.0043,
+    "Fold_PR_AUCs": [
+      0.2537,
+      0.2437,
+      0.2354,
+      0.2748,
+      0.3426
+    ]
+  }
+]
