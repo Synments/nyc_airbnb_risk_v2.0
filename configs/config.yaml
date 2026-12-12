@@ -1,55 +1,71 @@
-# ============================================================
-# 專案：nyc_airbnb_risk_v2.0
-# 說明：ML Universal SOP v3.0 集中式組態檔 (嚴禁寫死本機絕對路徑)
-# ============================================================
+# ==============================================================================
+# 專案集中式組態檔 (Single Source of Truth)
+# 專案代號：nyc_airbnb_risk_v2.0
+# 最後對齊進度：階段 2 (02-01) 實測欄位鎖定完成
+# ==============================================================================
 
 project:
   name: "nyc_airbnb_risk_v2.0"
   title: "無評分與新上架房源品質風險預測"
-  stage: "stage_1_locked"
+  stage: "stage_2_data_audit"
 
 reproducibility:
-  # 卡片 00-03：全域單一隨機種子 (固定重現用，嚴禁當作超參數挑選)
   random_seed: 42
-
-compute:
-  # 依據本機 4 邏輯核心 / 8 GB RAM 設定安全上限，保留 2 核心維持系統穩定
   n_jobs: 2
 
 paths:
-  # 所有路徑皆為相對於專案根目錄之跨平臺路徑 (由 src/utils.py 透過 pathlib 解析)
   raw_data: "data/raw/new_york_listings_2024.csv"
   processed_dir: "data/processed"
   artifacts_dir: "artifacts"
-  figures_dir: "outputs/figures"
+  outputs: "outputs"
+  figures: "outputs/figures"
+  docs_dir: "docs"
 
 data:
   # 階段 1 (01-01) 鎖定之任務類型與目標變數定義
   task_type: "binary_classification"
   target_col: "is_high_risk"
   risk_rating_threshold: 4.5
-  # 階段 1 (01-02) 預先鎖定房東識別碼為群組隔離鍵 (確切欄位名待階段 2 資料健檢核對)
-  group_col: "tbd_host_id_in_stage2"
-  # 階段 1 (01-02 / 01-04) 排除欄位清單骨架 (確切英文欄位名將於階段 2 資料健檢填入鎖定)
+  # 階段 2 (02-01) 唯讀實測鎖定之真實英文欄位名稱
+  group_col: "host_id"
+  feature_whitelist:
+    - "neighbourhood_group"
+    - "neighbourhood"
+    - "latitude"
+    - "longitude"
+    - "room_type"
+    - "price"
+    - "minimum_nights"
+    - "calculated_host_listings_count"
+    - "availability_365"
+    - "license"
+    - "bedrooms"
+    - "beds"
+    - "baths"
   excluded_columns_skeleton:
-    target_source_cols: []
-    post_t0_leakage_cols: []
-    identifier_cols: []
+    target_source_cols:
+      - "rating"
+    post_t0_leakage_cols:
+      - "number_of_reviews"
+      - "last_review"
+      - "reviews_per_month"
+      - "number_of_reviews_ltm"
+    identifier_cols:
+      - "id"
+      - "host_name"
+      - "name"
 
 split:
-  # 初始預設切分比例與交叉驗證折數 (將於階段 2 結構偵察後最終定案)
-  strategy: "tbd_in_stage2"
+  # 階段 2 (02-02) 實證鎖定：依 host_id 群組隔離並依 is_high_risk 分層抽樣
+  strategy: "stratified_group_kfold"
   test_size: 0.2
   cv_folds: 5
 
 evaluation:
-  # 階段 1 (01-03) 事前鎖定之主要與輔助評估指標
+  # 階段 1 (01-03) 事前鎖定之主輔評估指標與門檻偏向原則
   primary_metric: "pr_auc"
   secondary_metrics:
     - "brier_score"
     - "roc_auc"
   threshold_optimization_bias: "recall_oriented_f_beta"
-
-modeling:
-  # 決策門檻 tau 將於階段 4 (04-04) 驗證集完成校準後鎖定
   decision_threshold: null
