@@ -77,3 +77,18 @@
 5. `04_03_fig2_learning_curves.png` — 最佳調校 Boosting 模型與線性錨點學習曲線診斷圖
 6. `04_04_fig1_calibration_reliability.png` — 驗證集可靠性曲線 (Reliability Diagram) 與 `ECE` 對照圖
 7. `04_04_fig2_threshold_cost_curve.png` — 精確率／召回率／$F_\beta$ 權衡與不對稱誤判成本掃描曲線
+
+---
+
+## 6. 階段 4 必要交付物清冊與快速放行檢核 (`04-06` Stage 4 Sign-off)
+
+| 交付等級 | 對應交付項目 | 本專案到位路徑與驗收狀態 |
+| :---: | :--- | :--- |
+| **必備 1** | 建模實驗總紀錄與比較表 | `docs/modeling_experiments.md`、`outputs/experiment_log.csv` (`18` 筆完整可追溯實驗) — **到位** |
+| **必備 2** | 定案模型產物組合與組態同步 | `artifacts/best_model.joblib` (`138.3 KB`，整合階段 3 前處理管線)、`artifacts/best_model_meta.json`、`configs/config.yaml` (回寫 `decision_threshold: 0.165` 與 `uncalibrated`) — **到位** |
+| **選配** | 訓練診斷與後處理視覺化圖表 | `outputs/figures/04_01_fig1.png` 至 `04_04_fig2.png` (共 7 張實證圖表) — **到位** |
+
+### 快速放行檢核 (Stage 4 Sign-off)
+* [x] **統一公平比較**：所有基準模型與五大演算法家族共 8 個候選模型皆於 100% 相同之 5 折 `StratifiedGroupKFold` (`host_id` 零交集) 與主要指標 `PR-AUC` 下公平比較，以 `Mean +/- SD` (`ddof=1`) 呈現並完整記錄訓練耗時與壓縮體積。
+* [x] **零折間外洩與驗證集後處理鎖定**：所有超參數搜尋與折內校準比較皆嚴格封閉於訓練折內部執行，機率校準決議 (`uncalibrated`) 與唯一決策門檻 (`0.165`) 已於驗證集鎖定並寫入 `configs/config.yaml`。
+* [x] **全訓練集重訓與測試集 100% 封存**：最終定案模型 `SoftBlend (0.5 XGB + 0.5 LGB)` 僅於完整訓練／驗證集 (`13,604` 筆) 完成重新擬合並通過反序列化單筆推論驗證 (`Max_Abs_Diff = 0.0`)；獨立測試集 (`data/processed/test_sealed/`) 截至本階段結束仍維持 100% 唯讀封存零觸碰，正式放行進入 **階段 5 (獨立測試集解封評估、誤差分析與 SHAP 可解釋性解析)**。

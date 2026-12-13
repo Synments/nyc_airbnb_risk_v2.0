@@ -2,6 +2,16 @@
 
 本檔案依循精簡里程碑原則，僅於階段切換、資料定義變更或模型重大調整時留存紀錄。
 
+## [Stage 4] - 2026-12-13
+
+### Added
+
+* 建立統一 5 折 `StratifiedGroupKFold` (`host_id` 跨折零交集) 驗證引擎與三層遞進基準模型 (`04-01`)：以 `src/baselines.py` 實證揭露不平衡分類之準確率陷阱 (`Dummy` 86.00% 準確率但 `PR-AUC = 0.1400`)，確立階段 4 線性效能底線 (`PR-AUC = 0.2707 +/- 0.0494`)。
+* 完成五大主流演算法家族共 8 個候選模型公平競技 (`04-02`)：漸進補裝 `lightgbm`、`xgboost` 並更新跨平臺 `requirements.txt`；透過 `src/model_comparison.py` 評估跨折效能、配對統計顯著性、訓練耗時與部署體積，收斂 `XGBoost`、`LightGBM`、`HistGradientBoosting` 與線性錨點進入調校階段。
+* 完成配適診斷、跨家族正則化超參數調校與學習曲線繪製 (`04-03`)：以 `src/hyperparameter_tuning.py` 將 Boosting 過擬合落差大幅壓低約 `80%`，推升 `XGBoost` 至 `PR-AUC = 0.2863` (`78.2 KB`)、`LightGBM` 至 `0.2837` (`ROC-AUC = 0.7023`, `57.9 KB`)，並透過學習曲線證實線性模型遭遇高偏差高原。
+* 完成驗證集折內機率校準比較與成本導向門檻鎖定 (`04-04`)：以 `src/calibration_and_threshold.py` 實證等權軟投票集成 `SoftBlend (0.5 XGBoost + 0.5 LightGBM)` 達 `CV PR-AUC = 0.2892` 與最低 `OOF Brier = 0.11223` (`ECE = 0.00736`)，決議保留原生機率輸出 (`uncalibrated`) 並於不對稱成本曲線谷底鎖定唯一決策門檻 `decision_threshold = 0.165` 回寫 `configs/config.yaml`。
+* 完成輕量實驗紀錄彙整與最終模型全訓練集重訓封裝 (`04-05` / `04-06`)：以 `src/train_final_model.py` 產出 `outputs/experiment_log.csv` (`18` 筆實驗)、單一端到端產物 `artifacts/best_model.joblib` (`138.3 KB`) 與 `artifacts/best_model_meta.json`，通過記憶體 vs. 磁碟反序列化單筆推論一致性驗證 (`Max_Abs_Diff = 0.0`)，彙整 `docs/modeling_experiments.md` 完成階段 4 總驗收 (獨立測試集 `test_sealed/` 全程維持唯讀封存零觸碰)。
+
 ## [Stage 3] - 2026-12-12
 
 ### Added
