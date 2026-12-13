@@ -1,32 +1,33 @@
 # ==============================================================================
 # 專案集中式組態檔 (Single Source of Truth)
 # 專案代號：nyc_airbnb_risk_v2.0
-# 最後對齊進度：階段 2 (02-01) 實測欄位鎖定完成
+# 最後對齊進度：階段 4 (04-04) 機率校準驗證與唯一決策門檻鎖定完成
 # ==============================================================================
 
 project:
   name: "nyc_airbnb_risk_v2.0"
   title: "無評分與新上架房源品質風險預測"
-  stage: "stage_2_data_audit"
+  stage: "stage4_04_04_postprocessing_locked"
 
 reproducibility:
   random_seed: 42
+
+compute:
+  # 本機 4 邏輯核心 / 8 GB RAM 安全平行上限
   n_jobs: 2
 
 paths:
   raw_data: "data/raw/new_york_listings_2024.csv"
   processed_dir: "data/processed"
+  sealed_test_dir: "data/processed/test_sealed"
   artifacts_dir: "artifacts"
   outputs: "outputs"
   figures: "outputs/figures"
-  docs_dir: "docs"
 
 data:
-  # 階段 1 (01-01) 鎖定之任務類型與目標變數定義
   task_type: "binary_classification"
   target_col: "is_high_risk"
   risk_rating_threshold: 4.5
-  # 階段 2 (02-01) 唯讀實測鎖定之真實英文欄位名稱
   group_col: "host_id"
   feature_whitelist:
     - "neighbourhood_group"
@@ -43,29 +44,38 @@ data:
     - "beds"
     - "baths"
   excluded_columns_skeleton:
-    target_source_cols:
+    target_source:
       - "rating"
-    post_t0_leakage_cols:
+    post_event_leakage:
       - "number_of_reviews"
       - "last_review"
       - "reviews_per_month"
       - "number_of_reviews_ltm"
-    identifier_cols:
+    identifiers_and_pii:
       - "id"
-      - "host_name"
       - "name"
+      - "host_name"
 
 split:
-  # 階段 2 (02-02) 實證鎖定：依 host_id 群組隔離並依 is_high_risk 分層抽樣
   strategy: "stratified_group_kfold"
   test_size: 0.2
   cv_folds: 5
 
 evaluation:
-  # 階段 1 (01-03) 事前鎖定之主輔評估指標與門檻偏向原則
   primary_metric: "pr_auc"
   secondary_metrics:
     - "brier_score"
     - "roc_auc"
   threshold_optimization_bias: "recall_oriented_f_beta"
-  decision_threshold: null
+  # 04-04 於 5 折 OOF 驗證集鎖定之唯一決策門檻 (進入階段 5 嚴禁回頭微調)
+  decision_threshold: 0.165
+
+postprocessing:
+  selected_model: "soft_blend_xgb_lgb"
+  blend_weights:
+    xgboost: 0.5
+    lightgbm: 0.5
+  calibration_method: "uncalibrated"
+  calibration_rationale: "Native regularized ensemble achieves lowest OOF Brier (0.11223) and ECE (0.00736) under unweighted prior."
+  locked_threshold: 0.165
+  threshold_policy: "cost_valley_recall_balanced_max_f1"

@@ -1,0 +1,174 @@
+{
+  "winner_model": "SoftBlend (XGB+LGB)",
+  "winner_calibration": "Uncalibrated",
+  "recommended_threshold_f15": 0.115,
+  "calibration_table": [
+    {
+      "Model": "XGBoost (Tuned)",
+      "Calibration": "Uncalibrated",
+      "CV_PR_AUC_Mean": 0.2863,
+      "CV_PR_AUC_SD": 0.0524,
+      "OOF_PR_AUC": 0.2806,
+      "OOF_ROC_AUC": 0.6963,
+      "OOF_Brier": 0.11245,
+      "OOF_ECE": 0.00529,
+      "Mean_Prob": 0.1371
+    },
+    {
+      "Model": "XGBoost (Tuned)",
+      "Calibration": "Platt (sigmoid)",
+      "CV_PR_AUC_Mean": 0.2783,
+      "CV_PR_AUC_SD": 0.0434,
+      "OOF_PR_AUC": 0.2741,
+      "OOF_ROC_AUC": 0.6844,
+      "OOF_Brier": 0.11316,
+      "OOF_ECE": 0.00534,
+      "Mean_Prob": 0.1378
+    },
+    {
+      "Model": "XGBoost (Tuned)",
+      "Calibration": "Isotonic",
+      "CV_PR_AUC_Mean": 0.2744,
+      "CV_PR_AUC_SD": 0.0429,
+      "OOF_PR_AUC": 0.2716,
+      "OOF_ROC_AUC": 0.6832,
+      "OOF_Brier": 0.11348,
+      "OOF_ECE": 0.00957,
+      "Mean_Prob": 0.1369
+    },
+    {
+      "Model": "LightGBM (Tuned)",
+      "Calibration": "Uncalibrated",
+      "CV_PR_AUC_Mean": 0.2855,
+      "CV_PR_AUC_SD": 0.0415,
+      "OOF_PR_AUC": 0.2775,
+      "OOF_ROC_AUC": 0.702,
+      "OOF_Brier": 0.11241,
+      "OOF_ECE": 0.01248,
+      "Mean_Prob": 0.1368
+    },
+    {
+      "Model": "LightGBM (Tuned)",
+      "Calibration": "Platt (sigmoid)",
+      "CV_PR_AUC_Mean": 0.2806,
+      "CV_PR_AUC_SD": 0.0486,
+      "OOF_PR_AUC": 0.2718,
+      "OOF_ROC_AUC": 0.7007,
+      "OOF_Brier": 0.11272,
+      "OOF_ECE": 0.01031,
+      "Mean_Prob": 0.1374
+    },
+    {
+      "Model": "LightGBM (Tuned)",
+      "Calibration": "Isotonic",
+      "CV_PR_AUC_Mean": 0.2814,
+      "CV_PR_AUC_SD": 0.0521,
+      "OOF_PR_AUC": 0.2721,
+      "OOF_ROC_AUC": 0.7009,
+      "OOF_Brier": 0.11278,
+      "OOF_ECE": 0.00803,
+      "Mean_Prob": 0.1358
+    },
+    {
+      "Model": "SoftBlend (XGB+LGB)",
+      "Calibration": "Uncalibrated",
+      "CV_PR_AUC_Mean": 0.2892,
+      "CV_PR_AUC_SD": 0.0506,
+      "OOF_PR_AUC": 0.2805,
+      "OOF_ROC_AUC": 0.7011,
+      "OOF_Brier": 0.11223,
+      "OOF_ECE": 0.00736,
+      "Mean_Prob": 0.137
+    },
+    {
+      "Model": "SoftBlend (XGB+LGB)",
+      "Calibration": "Platt (sigmoid)",
+      "CV_PR_AUC_Mean": 0.2846,
+      "CV_PR_AUC_SD": 0.0501,
+      "OOF_PR_AUC": 0.2753,
+      "OOF_ROC_AUC": 0.696,
+      "OOF_Brier": 0.11266,
+      "OOF_ECE": 0.00635,
+      "Mean_Prob": 0.1376
+    },
+    {
+      "Model": "SoftBlend (XGB+LGB)",
+      "Calibration": "Isotonic",
+      "CV_PR_AUC_Mean": 0.2811,
+      "CV_PR_AUC_SD": 0.0482,
+      "OOF_PR_AUC": 0.2758,
+      "OOF_ROC_AUC": 0.6963,
+      "OOF_Brier": 0.11278,
+      "OOF_ECE": 0.00902,
+      "Mean_Prob": 0.1364
+    }
+  ],
+  "threshold_policies": [
+    {
+      "Policy": "Default (0.50)",
+      "Threshold": 0.5,
+      "Recall": 0.011,
+      "Precision": 0.5122,
+      "F1": 0.0216,
+      "F1.5": 0.0158,
+      "F2.0": 0.0137,
+      "Alert_Rate_%": 0.3,
+      "Cost_FN4_FP1_per1k": 555.1
+    },
+    {
+      "Policy": "Max F1 (beta=1.0)",
+      "Threshold": 0.165,
+      "Recall": 0.5084,
+      "Precision": 0.2564,
+      "F1": 0.3408,
+      "F1.5": 0.3903,
+      "F2.0": 0.4249,
+      "Alert_Rate_%": 27.76,
+      "Cost_FN4_FP1_per1k": 481.6
+    },
+    {
+      "Policy": "Max F1.5 (beta=1.5)",
+      "Threshold": 0.115,
+      "Recall": 0.7468,
+      "Precision": 0.2138,
+      "F1": 0.3325,
+      "F1.5": 0.4227,
+      "F2.0": 0.4984,
+      "Alert_Rate_%": 48.88,
+      "Cost_FN4_FP1_per1k": 526.0
+    },
+    {
+      "Policy": "Max F2.0 (beta=2.0)",
+      "Threshold": 0.115,
+      "Recall": 0.7468,
+      "Precision": 0.2138,
+      "F1": 0.3325,
+      "F1.5": 0.4227,
+      "F2.0": 0.4984,
+      "Alert_Rate_%": 48.88,
+      "Cost_FN4_FP1_per1k": 526.0
+    },
+    {
+      "Policy": "Min Cost (FN:FP=3:1)",
+      "Threshold": 0.24,
+      "Recall": 0.2679,
+      "Precision": 0.3236,
+      "F1": 0.2931,
+      "F1.5": 0.2828,
+      "F2.0": 0.2774,
+      "Alert_Rate_%": 11.58,
+      "Cost_FN4_FP1_per1k": 488.2
+    },
+    {
+      "Policy": "Min Cost (FN:FP=4:1)",
+      "Threshold": 0.19,
+      "Recall": 0.4154,
+      "Precision": 0.2844,
+      "F1": 0.3377,
+      "F1.5": 0.3639,
+      "F2.0": 0.3804,
+      "Alert_Rate_%": 20.44,
+      "Cost_FN4_FP1_per1k": 473.5
+    }
+  ]
+}
