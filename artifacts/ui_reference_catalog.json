@@ -1,0 +1,1787 @@
+{
+  "source": "train_val.parquet (aggregated statistics only, zero raw PII)",
+  "valid_boroughs": [
+    "Manhattan",
+    "Brooklyn",
+    "Queens",
+    "Bronx",
+    "Staten Island"
+  ],
+  "valid_room_types": [
+    "Entire home/apt",
+    "Private room",
+    "Shared room",
+    "Hotel room"
+  ],
+  "valid_license_options": [
+    "No License",
+    "Exempt",
+    "Registered"
+  ],
+  "hard_bounds": {
+    "latitude": [
+      40.45,
+      40.95
+    ],
+    "longitude": [
+      -74.3,
+      -73.65
+    ],
+    "price": [
+      1.0,
+      50000.0
+    ],
+    "minimum_nights": [
+      1.0,
+      1250.0
+    ],
+    "calculated_host_listings_count": [
+      1.0,
+      1000.0
+    ],
+    "availability_365": [
+      0.0,
+      365.0
+    ],
+    "bedrooms": [
+      0.0,
+      20.0
+    ],
+    "beds": [
+      0.0,
+      50.0
+    ],
+    "baths": [
+      0.0,
+      20.0
+    ]
+  },
+  "known_neighbourhoods": [
+    "Allerton",
+    "Arden Heights",
+    "Arrochar",
+    "Arverne",
+    "Astoria",
+    "Bath Beach",
+    "Battery Park City",
+    "Bay Ridge",
+    "Baychester",
+    "Bayside",
+    "Bayswater",
+    "Bedford-Stuyvesant",
+    "Belle Harbor",
+    "Bellerose",
+    "Belmont",
+    "Bensonhurst",
+    "Bergen Beach",
+    "Boerum Hill",
+    "Borough Park",
+    "Breezy Point",
+    "Briarwood",
+    "Brighton Beach",
+    "Bronxdale",
+    "Brooklyn Heights",
+    "Brownsville",
+    "Bull's Head",
+    "Bushwick",
+    "Cambria Heights",
+    "Canarsie",
+    "Carroll Gardens",
+    "Castle Hill",
+    "Castleton Corners",
+    "Chelsea",
+    "Chinatown",
+    "City Island",
+    "Civic Center",
+    "Claremont Village",
+    "Clason Point",
+    "Clifton",
+    "Clinton Hill",
+    "Co-op City",
+    "Cobble Hill",
+    "College Point",
+    "Columbia St",
+    "Concord",
+    "Concourse",
+    "Concourse Village",
+    "Coney Island",
+    "Corona",
+    "Crown Heights",
+    "Cypress Hills",
+    "DUMBO",
+    "Ditmars Steinway",
+    "Dongan Hills",
+    "Douglaston",
+    "Downtown Brooklyn",
+    "Dyker Heights",
+    "East Elmhurst",
+    "East Flatbush",
+    "East Harlem",
+    "East Morrisania",
+    "East New York",
+    "East Village",
+    "Eastchester",
+    "Edenwald",
+    "Edgemere",
+    "Elmhurst",
+    "Eltingville",
+    "Emerson Hill",
+    "Far Rockaway",
+    "Fieldston",
+    "Financial District",
+    "Flatbush",
+    "Flatiron District",
+    "Flatlands",
+    "Flushing",
+    "Fordham",
+    "Forest Hills",
+    "Fort Greene",
+    "Fort Hamilton",
+    "Fresh Meadows",
+    "Gerritsen Beach",
+    "Glendale",
+    "Gowanus",
+    "Gramercy",
+    "Graniteville",
+    "Grant City",
+    "Gravesend",
+    "Great Kills",
+    "Greenpoint",
+    "Greenwich Village",
+    "Grymes Hill",
+    "Harlem",
+    "Hell's Kitchen",
+    "Highbridge",
+    "Hollis",
+    "Holliswood",
+    "Howard Beach",
+    "Huguenot",
+    "Hunts Point",
+    "Inwood",
+    "Jackson Heights",
+    "Jamaica",
+    "Jamaica Estates",
+    "Jamaica Hills",
+    "Kensington",
+    "Kew Gardens",
+    "Kew Gardens Hills",
+    "Kingsbridge",
+    "Kips Bay",
+    "Laurelton",
+    "Lighthouse Hill",
+    "Little Italy",
+    "Little Neck",
+    "Long Island City",
+    "Longwood",
+    "Lower East Side",
+    "Manhattan Beach",
+    "Marble Hill",
+    "Mariners Harbor",
+    "Maspeth",
+    "Melrose",
+    "Middle Village",
+    "Midland Beach",
+    "Midtown",
+    "Midwood",
+    "Mill Basin",
+    "Morningside Heights",
+    "Morris Heights",
+    "Morris Park",
+    "Morrisania",
+    "Mott Haven",
+    "Mount Eden",
+    "Mount Hope",
+    "Murray Hill",
+    "Navy Yard",
+    "New Brighton",
+    "New Dorp Beach",
+    "New Springville",
+    "NoHo",
+    "Nolita",
+    "North Riverdale",
+    "Norwood",
+    "Oakwood",
+    "Olinville",
+    "Ozone Park",
+    "Park Slope",
+    "Parkchester",
+    "Pelham Bay",
+    "Pelham Gardens",
+    "Port Morris",
+    "Port Richmond",
+    "Prince's Bay",
+    "Prospect Heights",
+    "Prospect-Lefferts Gardens",
+    "Queens Village",
+    "Randall Manor",
+    "Red Hook",
+    "Rego Park",
+    "Richmond Hill",
+    "Richmondtown",
+    "Ridgewood",
+    "Rockaway Beach",
+    "Roosevelt Island",
+    "Rosebank",
+    "Rosedale",
+    "Schuylerville",
+    "Sea Gate",
+    "Sheepshead Bay",
+    "Shore Acres",
+    "Silver Lake",
+    "SoHo",
+    "Soundview",
+    "South Beach",
+    "South Ozone Park",
+    "South Slope",
+    "Springfield Gardens",
+    "Spuyten Duyvil",
+    "St. Albans",
+    "St. George",
+    "Stapleton",
+    "Stuyvesant Town",
+    "Sunnyside",
+    "Sunset Park",
+    "Theater District",
+    "Throgs Neck",
+    "Todt Hill",
+    "Tompkinsville",
+    "Tottenville",
+    "Tremont",
+    "Tribeca",
+    "Two Bridges",
+    "Unionport",
+    "University Heights",
+    "Upper East Side",
+    "Upper West Side",
+    "Van Nest",
+    "Vinegar Hill",
+    "Wakefield",
+    "Washington Heights",
+    "West Brighton",
+    "West Farms",
+    "West Village",
+    "Westchester Square",
+    "Westerleigh",
+    "Whitestone",
+    "Williamsbridge",
+    "Williamsburg",
+    "Willowbrook",
+    "Windsor Terrace",
+    "Woodhaven",
+    "Woodlawn",
+    "Woodrow",
+    "Woodside"
+  ],
+  "borough_neighbourhoods": {
+    "Manhattan": [
+      "Harlem",
+      "Midtown",
+      "Hell's Kitchen",
+      "Upper East Side",
+      "Upper West Side",
+      "East Village",
+      "East Harlem",
+      "Chelsea",
+      "Lower East Side",
+      "Washington Heights",
+      "Financial District",
+      "West Village",
+      "Murray Hill",
+      "Chinatown",
+      "Kips Bay",
+      "Gramercy",
+      "SoHo",
+      "Theater District",
+      "Little Italy",
+      "Greenwich Village",
+      "Nolita",
+      "Inwood",
+      "Tribeca",
+      "Morningside Heights",
+      "Flatiron District",
+      "Two Bridges",
+      "Roosevelt Island",
+      "Battery Park City",
+      "Stuyvesant Town",
+      "NoHo",
+      "Civic Center",
+      "Marble Hill"
+    ],
+    "Brooklyn": [
+      "Bedford-Stuyvesant",
+      "Williamsburg",
+      "Bushwick",
+      "Crown Heights",
+      "East Flatbush",
+      "Greenpoint",
+      "Flatbush",
+      "East New York",
+      "Prospect-Lefferts Gardens",
+      "Clinton Hill",
+      "Canarsie",
+      "Sunset Park",
+      "Park Slope",
+      "Fort Greene",
+      "Cypress Hills",
+      "Brownsville",
+      "Prospect Heights",
+      "Gowanus",
+      "Bay Ridge",
+      "Carroll Gardens",
+      "Flatlands",
+      "Sheepshead Bay",
+      "South Slope",
+      "Kensington",
+      "Windsor Terrace",
+      "Borough Park",
+      "Boerum Hill",
+      "Midwood",
+      "Bensonhurst",
+      "Brooklyn Heights",
+      "Gravesend",
+      "Brighton Beach",
+      "Red Hook",
+      "Cobble Hill",
+      "Downtown Brooklyn",
+      "Fort Hamilton",
+      "Sea Gate",
+      "Bath Beach",
+      "Dyker Heights",
+      "Coney Island",
+      "Bergen Beach",
+      "Vinegar Hill",
+      "DUMBO",
+      "Columbia St",
+      "Mill Basin",
+      "Manhattan Beach",
+      "Gerritsen Beach",
+      "Navy Yard"
+    ],
+    "Queens": [
+      "Astoria",
+      "Flushing",
+      "Long Island City",
+      "Jamaica",
+      "East Elmhurst",
+      "Ridgewood",
+      "Sunnyside",
+      "Woodside",
+      "Jackson Heights",
+      "Ditmars Steinway",
+      "St. Albans",
+      "Springfield Gardens",
+      "Elmhurst",
+      "Rosedale",
+      "Richmond Hill",
+      "Maspeth",
+      "Arverne",
+      "South Ozone Park",
+      "Woodhaven",
+      "Forest Hills",
+      "Rockaway Beach",
+      "Queens Village",
+      "Corona",
+      "Ozone Park",
+      "Laurelton",
+      "Glendale",
+      "Rego Park",
+      "Cambria Heights",
+      "Bayside",
+      "Briarwood",
+      "College Point",
+      "Fresh Meadows",
+      "Howard Beach",
+      "Kew Gardens",
+      "Hollis",
+      "Far Rockaway",
+      "Kew Gardens Hills",
+      "Bayswater",
+      "Edgemere",
+      "Whitestone",
+      "Middle Village",
+      "Bellerose",
+      "Jamaica Estates",
+      "Belle Harbor",
+      "Jamaica Hills",
+      "Douglaston",
+      "Breezy Point",
+      "Holliswood",
+      "Little Neck"
+    ],
+    "Bronx": [
+      "Williamsbridge",
+      "Mott Haven",
+      "Wakefield",
+      "Kingsbridge",
+      "Clason Point",
+      "Allerton",
+      "Claremont Village",
+      "Concourse",
+      "Norwood",
+      "Fordham",
+      "Longwood",
+      "Pelham Gardens",
+      "Concourse Village",
+      "Parkchester",
+      "Morris Park",
+      "Hunts Point",
+      "Baychester",
+      "Throgs Neck",
+      "Mount Hope",
+      "Belmont",
+      "Morris Heights",
+      "Melrose",
+      "Port Morris",
+      "Tremont",
+      "Edenwald",
+      "Van Nest",
+      "City Island",
+      "Bronxdale",
+      "Highbridge",
+      "Soundview",
+      "Unionport",
+      "North Riverdale",
+      "Pelham Bay",
+      "East Morrisania",
+      "Co-op City",
+      "Morrisania",
+      "Fieldston",
+      "Woodlawn",
+      "University Heights",
+      "Castle Hill",
+      "Westchester Square",
+      "Mount Eden",
+      "Olinville",
+      "Eastchester",
+      "Schuylerville",
+      "West Farms",
+      "Spuyten Duyvil"
+    ],
+    "Staten Island": [
+      "Tompkinsville",
+      "St. George",
+      "Mariners Harbor",
+      "West Brighton",
+      "Clifton",
+      "Shore Acres",
+      "New Brighton",
+      "Stapleton",
+      "Port Richmond",
+      "Oakwood",
+      "Randall Manor",
+      "Midland Beach",
+      "Arrochar",
+      "Bull's Head",
+      "New Dorp Beach",
+      "Concord",
+      "Rosebank",
+      "Tottenville",
+      "Prince's Bay",
+      "Great Kills",
+      "New Springville",
+      "Eltingville",
+      "Grant City",
+      "Emerson Hill",
+      "Graniteville",
+      "Arden Heights",
+      "South Beach",
+      "Dongan Hills",
+      "Richmondtown",
+      "Huguenot",
+      "Grymes Hill",
+      "Castleton Corners",
+      "Westerleigh",
+      "Woodrow",
+      "Lighthouse Hill",
+      "Todt Hill",
+      "Silver Lake",
+      "Willowbrook"
+    ]
+  },
+  "neighbourhood_defaults": {
+    "Allerton": {
+      "latitude": 40.8666,
+      "longitude": -73.85688,
+      "median_price": 100.0,
+      "train_count": 25
+    },
+    "Arden Heights": {
+      "latitude": 40.5504,
+      "longitude": -74.17396,
+      "median_price": 137.5,
+      "train_count": 2
+    },
+    "Arrochar": {
+      "latitude": 40.59318,
+      "longitude": -74.07033,
+      "median_price": 95.0,
+      "train_count": 5
+    },
+    "Arverne": {
+      "latitude": 40.59264,
+      "longitude": -73.79505,
+      "median_price": 130.0,
+      "train_count": 53
+    },
+    "Astoria": {
+      "latitude": 40.76502,
+      "longitude": -73.92219,
+      "median_price": 90.0,
+      "train_count": 263
+    },
+    "Bath Beach": {
+      "latitude": 40.60552,
+      "longitude": -74.00705,
+      "median_price": 95.5,
+      "train_count": 10
+    },
+    "Battery Park City": {
+      "latitude": 40.70704,
+      "longitude": -74.01641,
+      "median_price": 181.0,
+      "train_count": 11
+    },
+    "Bay Ridge": {
+      "latitude": 40.63289,
+      "longitude": -74.02498,
+      "median_price": 83.0,
+      "train_count": 58
+    },
+    "Baychester": {
+      "latitude": 40.87324,
+      "longitude": -73.84109,
+      "median_price": 99.0,
+      "train_count": 17
+    },
+    "Bayside": {
+      "latitude": 40.76266,
+      "longitude": -73.77133,
+      "median_price": 113.5,
+      "train_count": 28
+    },
+    "Bayswater": {
+      "latitude": 40.60712,
+      "longitude": -73.76799,
+      "median_price": 75.0,
+      "train_count": 11
+    },
+    "Bedford-Stuyvesant": {
+      "latitude": 40.68567,
+      "longitude": -73.93849,
+      "median_price": 120.0,
+      "train_count": 1060
+    },
+    "Belle Harbor": {
+      "latitude": 40.57803,
+      "longitude": -73.84689,
+      "median_price": 200.0,
+      "train_count": 5
+    },
+    "Bellerose": {
+      "latitude": 40.72935,
+      "longitude": -73.72987,
+      "median_price": 99.0,
+      "train_count": 7
+    },
+    "Belmont": {
+      "latitude": 40.85404,
+      "longitude": -73.88602,
+      "median_price": 125.0,
+      "train_count": 14
+    },
+    "Bensonhurst": {
+      "latitude": 40.61266,
+      "longitude": -73.99769,
+      "median_price": 109.0,
+      "train_count": 31
+    },
+    "Bergen Beach": {
+      "latitude": 40.62527,
+      "longitude": -73.91171,
+      "median_price": 209.0,
+      "train_count": 9
+    },
+    "Boerum Hill": {
+      "latitude": 40.68623,
+      "longitude": -73.986,
+      "median_price": 210.0,
+      "train_count": 32
+    },
+    "Borough Park": {
+      "latitude": 40.64142,
+      "longitude": -73.99248,
+      "median_price": 65.0,
+      "train_count": 34
+    },
+    "Breezy Point": {
+      "latitude": 40.56777,
+      "longitude": -73.86928,
+      "median_price": 150.0,
+      "train_count": 4
+    },
+    "Briarwood": {
+      "latitude": 40.70931,
+      "longitude": -73.81529,
+      "median_price": 75.0,
+      "train_count": 23
+    },
+    "Brighton Beach": {
+      "latitude": 40.57829,
+      "longitude": -73.96239,
+      "median_price": 90.0,
+      "train_count": 25
+    },
+    "Bronxdale": {
+      "latitude": 40.85636,
+      "longitude": -73.86514,
+      "median_price": 50.0,
+      "train_count": 8
+    },
+    "Brooklyn Heights": {
+      "latitude": 40.69314,
+      "longitude": -73.99391,
+      "median_price": 150.5,
+      "train_count": 26
+    },
+    "Brownsville": {
+      "latitude": 40.66435,
+      "longitude": -73.91124,
+      "median_price": 91.0,
+      "train_count": 74
+    },
+    "Bull's Head": {
+      "latitude": 40.6091,
+      "longitude": -74.16451,
+      "median_price": 101.0,
+      "train_count": 5
+    },
+    "Bushwick": {
+      "latitude": 40.69562,
+      "longitude": -73.91914,
+      "median_price": 100.5,
+      "train_count": 462
+    },
+    "Cambria Heights": {
+      "latitude": 40.69471,
+      "longitude": -73.73559,
+      "median_price": 123.0,
+      "train_count": 29
+    },
+    "Canarsie": {
+      "latitude": 40.63935,
+      "longitude": -73.89947,
+      "median_price": 120.0,
+      "train_count": 129
+    },
+    "Carroll Gardens": {
+      "latitude": 40.68063,
+      "longitude": -73.99503,
+      "median_price": 181.0,
+      "train_count": 56
+    },
+    "Castle Hill": {
+      "latitude": 40.81548,
+      "longitude": -73.84748,
+      "median_price": 152.5,
+      "train_count": 4
+    },
+    "Castleton Corners": {
+      "latitude": 40.61812,
+      "longitude": -74.12678,
+      "median_price": 212.0,
+      "train_count": 2
+    },
+    "Chelsea": {
+      "latitude": 40.74668,
+      "longitude": -73.99686,
+      "median_price": 193.0,
+      "train_count": 221
+    },
+    "Chinatown": {
+      "latitude": 40.71639,
+      "longitude": -73.99534,
+      "median_price": 130.0,
+      "train_count": 107
+    },
+    "City Island": {
+      "latitude": 40.84684,
+      "longitude": -73.78782,
+      "median_price": 112.5,
+      "train_count": 10
+    },
+    "Civic Center": {
+      "latitude": 40.71643,
+      "longitude": -74.00312,
+      "median_price": 306.5,
+      "train_count": 4
+    },
+    "Claremont Village": {
+      "latitude": 40.84279,
+      "longitude": -73.90681,
+      "median_price": 62.0,
+      "train_count": 25
+    },
+    "Clason Point": {
+      "latitude": 40.81176,
+      "longitude": -73.85354,
+      "median_price": 107.0,
+      "train_count": 28
+    },
+    "Clifton": {
+      "latitude": 40.61989,
+      "longitude": -74.07777,
+      "median_price": 125.0,
+      "train_count": 9
+    },
+    "Clinton Hill": {
+      "latitude": 40.68706,
+      "longitude": -73.96436,
+      "median_price": 175.0,
+      "train_count": 130
+    },
+    "Co-op City": {
+      "latitude": 40.86247,
+      "longitude": -73.82562,
+      "median_price": 72.0,
+      "train_count": 5
+    },
+    "Cobble Hill": {
+      "latitude": 40.68813,
+      "longitude": -73.99565,
+      "median_price": 163.5,
+      "train_count": 22
+    },
+    "College Point": {
+      "latitude": 40.78103,
+      "longitude": -73.84251,
+      "median_price": 89.0,
+      "train_count": 21
+    },
+    "Columbia St": {
+      "latitude": 40.68487,
+      "longitude": -74.00169,
+      "median_price": 159.0,
+      "train_count": 7
+    },
+    "Concord": {
+      "latitude": 40.60194,
+      "longitude": -74.08902,
+      "median_price": 70.0,
+      "train_count": 5
+    },
+    "Concourse": {
+      "latitude": 40.82335,
+      "longitude": -73.92679,
+      "median_price": 87.0,
+      "train_count": 24
+    },
+    "Concourse Village": {
+      "latitude": 40.82981,
+      "longitude": -73.91596,
+      "median_price": 101.0,
+      "train_count": 19
+    },
+    "Coney Island": {
+      "latitude": 40.57819,
+      "longitude": -73.98395,
+      "median_price": 90.0,
+      "train_count": 10
+    },
+    "Corona": {
+      "latitude": 40.74381,
+      "longitude": -73.86273,
+      "median_price": 65.0,
+      "train_count": 38
+    },
+    "Crown Heights": {
+      "latitude": 40.67397,
+      "longitude": -73.94438,
+      "median_price": 128.5,
+      "train_count": 454
+    },
+    "Cypress Hills": {
+      "latitude": 40.68206,
+      "longitude": -73.88158,
+      "median_price": 87.5,
+      "train_count": 90
+    },
+    "DUMBO": {
+      "latitude": 40.70343,
+      "longitude": -73.98682,
+      "median_price": 282.5,
+      "train_count": 8
+    },
+    "Ditmars Steinway": {
+      "latitude": 40.77539,
+      "longitude": -73.91089,
+      "median_price": 90.0,
+      "train_count": 91
+    },
+    "Dongan Hills": {
+      "latitude": 40.58265,
+      "longitude": -74.09788,
+      "median_price": 142.5,
+      "train_count": 2
+    },
+    "Douglaston": {
+      "latitude": 40.76265,
+      "longitude": -73.73914,
+      "median_price": 97.5,
+      "train_count": 4
+    },
+    "Downtown Brooklyn": {
+      "latitude": 40.69495,
+      "longitude": -73.98584,
+      "median_price": 171.5,
+      "train_count": 18
+    },
+    "Dyker Heights": {
+      "latitude": 40.62531,
+      "longitude": -74.00811,
+      "median_price": 107.5,
+      "train_count": 10
+    },
+    "East Elmhurst": {
+      "latitude": 40.76283,
+      "longitude": -73.87915,
+      "median_price": 100.5,
+      "train_count": 136
+    },
+    "East Flatbush": {
+      "latitude": 40.64996,
+      "longitude": -73.93608,
+      "median_price": 100.0,
+      "train_count": 275
+    },
+    "East Harlem": {
+      "latitude": 40.79641,
+      "longitude": -73.94065,
+      "median_price": 115.0,
+      "train_count": 260
+    },
+    "East Morrisania": {
+      "latitude": 40.83149,
+      "longitude": -73.88841,
+      "median_price": 100.0,
+      "train_count": 5
+    },
+    "East New York": {
+      "latitude": 40.66963,
+      "longitude": -73.8836,
+      "median_price": 110.0,
+      "train_count": 181
+    },
+    "East Village": {
+      "latitude": 40.72659,
+      "longitude": -73.98482,
+      "median_price": 175.0,
+      "train_count": 275
+    },
+    "Eastchester": {
+      "latitude": 40.87996,
+      "longitude": -73.83626,
+      "median_price": 90.0,
+      "train_count": 3
+    },
+    "Edenwald": {
+      "latitude": 40.89124,
+      "longitude": -73.84204,
+      "median_price": 70.0,
+      "train_count": 11
+    },
+    "Edgemere": {
+      "latitude": 40.59561,
+      "longitude": -73.77092,
+      "median_price": 215.0,
+      "train_count": 10
+    },
+    "Elmhurst": {
+      "latitude": 40.74179,
+      "longitude": -73.8789,
+      "median_price": 80.0,
+      "train_count": 65
+    },
+    "Eltingville": {
+      "latitude": 40.54518,
+      "longitude": -74.15356,
+      "median_price": 129.0,
+      "train_count": 3
+    },
+    "Emerson Hill": {
+      "latitude": 40.6067,
+      "longitude": -74.11774,
+      "median_price": 120.0,
+      "train_count": 3
+    },
+    "Far Rockaway": {
+      "latitude": 40.59727,
+      "longitude": -73.75618,
+      "median_price": 120.0,
+      "train_count": 15
+    },
+    "Fieldston": {
+      "latitude": 40.89338,
+      "longitude": -73.89789,
+      "median_price": 85.0,
+      "train_count": 5
+    },
+    "Financial District": {
+      "latitude": 40.70634,
+      "longitude": -74.00783,
+      "median_price": 205.5,
+      "train_count": 136
+    },
+    "Flatbush": {
+      "latitude": 40.64516,
+      "longitude": -73.96067,
+      "median_price": 125.0,
+      "train_count": 193
+    },
+    "Flatiron District": {
+      "latitude": 40.74217,
+      "longitude": -73.98998,
+      "median_price": 171.0,
+      "train_count": 27
+    },
+    "Flatlands": {
+      "latitude": 40.62633,
+      "longitude": -73.92696,
+      "median_price": 103.0,
+      "train_count": 51
+    },
+    "Flushing": {
+      "latitude": 40.75777,
+      "longitude": -73.82331,
+      "median_price": 99.0,
+      "train_count": 208
+    },
+    "Fordham": {
+      "latitude": 40.85844,
+      "longitude": -73.90045,
+      "median_price": 80.0,
+      "train_count": 22
+    },
+    "Forest Hills": {
+      "latitude": 40.71734,
+      "longitude": -73.85055,
+      "median_price": 109.0,
+      "train_count": 46
+    },
+    "Fort Greene": {
+      "latitude": 40.68962,
+      "longitude": -73.974,
+      "median_price": 170.0,
+      "train_count": 97
+    },
+    "Fort Hamilton": {
+      "latitude": 40.61628,
+      "longitude": -74.03133,
+      "median_price": 103.5,
+      "train_count": 12
+    },
+    "Fresh Meadows": {
+      "latitude": 40.74259,
+      "longitude": -73.7864,
+      "median_price": 89.0,
+      "train_count": 21
+    },
+    "Gerritsen Beach": {
+      "latitude": 40.59522,
+      "longitude": -73.92752,
+      "median_price": 114.5,
+      "train_count": 2
+    },
+    "Glendale": {
+      "latitude": 40.70309,
+      "longitude": -73.88829,
+      "median_price": 99.0,
+      "train_count": 32
+    },
+    "Gowanus": {
+      "latitude": 40.67814,
+      "longitude": -73.98977,
+      "median_price": 185.0,
+      "train_count": 63
+    },
+    "Gramercy": {
+      "latitude": 40.73533,
+      "longitude": -73.9849,
+      "median_price": 107.5,
+      "train_count": 92
+    },
+    "Graniteville": {
+      "latitude": 40.61887,
+      "longitude": -74.15086,
+      "median_price": 71.0,
+      "train_count": 3
+    },
+    "Grant City": {
+      "latitude": 40.57965,
+      "longitude": -74.1083,
+      "median_price": 160.0,
+      "train_count": 3
+    },
+    "Gravesend": {
+      "latitude": 40.59762,
+      "longitude": -73.97595,
+      "median_price": 100.0,
+      "train_count": 25
+    },
+    "Great Kills": {
+      "latitude": 40.55276,
+      "longitude": -74.1523,
+      "median_price": 102.0,
+      "train_count": 4
+    },
+    "Greenpoint": {
+      "latitude": 40.72844,
+      "longitude": -73.95301,
+      "median_price": 176.0,
+      "train_count": 205
+    },
+    "Greenwich Village": {
+      "latitude": 40.73087,
+      "longitude": -73.99899,
+      "median_price": 200.0,
+      "train_count": 53
+    },
+    "Grymes Hill": {
+      "latitude": 40.61685,
+      "longitude": -74.08976,
+      "median_price": 221.0,
+      "train_count": 2
+    },
+    "Harlem": {
+      "latitude": 40.81443,
+      "longitude": -73.94733,
+      "median_price": 120.0,
+      "train_count": 723
+    },
+    "Hell's Kitchen": {
+      "latitude": 40.76153,
+      "longitude": -73.99268,
+      "median_price": 168.0,
+      "train_count": 519
+    },
+    "Highbridge": {
+      "latitude": 40.83431,
+      "longitude": -73.92594,
+      "median_price": 77.5,
+      "train_count": 8
+    },
+    "Hollis": {
+      "latitude": 40.71286,
+      "longitude": -73.76155,
+      "median_price": 90.0,
+      "train_count": 16
+    },
+    "Holliswood": {
+      "latitude": 40.72199,
+      "longitude": -73.76795,
+      "median_price": 98.0,
+      "train_count": 3
+    },
+    "Howard Beach": {
+      "latitude": 40.66017,
+      "longitude": -73.83662,
+      "median_price": 95.0,
+      "train_count": 20
+    },
+    "Huguenot": {
+      "latitude": 40.54023,
+      "longitude": -74.16712,
+      "median_price": 105.0,
+      "train_count": 2
+    },
+    "Hunts Point": {
+      "latitude": 40.81431,
+      "longitude": -73.88765,
+      "median_price": 55.0,
+      "train_count": 18
+    },
+    "Inwood": {
+      "latitude": 40.86609,
+      "longitude": -73.92377,
+      "median_price": 85.0,
+      "train_count": 48
+    },
+    "Jackson Heights": {
+      "latitude": 40.75221,
+      "longitude": -73.87852,
+      "median_price": 100.0,
+      "train_count": 91
+    },
+    "Jamaica": {
+      "latitude": 40.6835,
+      "longitude": -73.78634,
+      "median_price": 102.0,
+      "train_count": 164
+    },
+    "Jamaica Estates": {
+      "latitude": 40.71968,
+      "longitude": -73.79468,
+      "median_price": 101.5,
+      "train_count": 6
+    },
+    "Jamaica Hills": {
+      "latitude": 40.7103,
+      "longitude": -73.79993,
+      "median_price": 105.0,
+      "train_count": 4
+    },
+    "Kensington": {
+      "latitude": 40.64363,
+      "longitude": -73.97566,
+      "median_price": 97.5,
+      "train_count": 42
+    },
+    "Kew Gardens": {
+      "latitude": 40.7091,
+      "longitude": -73.83087,
+      "median_price": 59.0,
+      "train_count": 17
+    },
+    "Kew Gardens Hills": {
+      "latitude": 40.7215,
+      "longitude": -73.8152,
+      "median_price": 90.0,
+      "train_count": 12
+    },
+    "Kingsbridge": {
+      "latitude": 40.88125,
+      "longitude": -73.90141,
+      "median_price": 79.0,
+      "train_count": 33
+    },
+    "Kips Bay": {
+      "latitude": 40.74111,
+      "longitude": -73.98002,
+      "median_price": 138.5,
+      "train_count": 104
+    },
+    "Laurelton": {
+      "latitude": 40.67584,
+      "longitude": -73.74389,
+      "median_price": 107.0,
+      "train_count": 34
+    },
+    "Lighthouse Hill": {
+      "latitude": 40.57716,
+      "longitude": -74.14087,
+      "median_price": 250.0,
+      "train_count": 1
+    },
+    "Little Italy": {
+      "latitude": 40.71914,
+      "longitude": -73.99701,
+      "median_price": 140.0,
+      "train_count": 59
+    },
+    "Little Neck": {
+      "latitude": 40.76829,
+      "longitude": -73.72978,
+      "median_price": 47.5,
+      "train_count": 2
+    },
+    "Long Island City": {
+      "latitude": 40.75275,
+      "longitude": -73.93651,
+      "median_price": 125.0,
+      "train_count": 169
+    },
+    "Longwood": {
+      "latitude": 40.81977,
+      "longitude": -73.90245,
+      "median_price": 75.0,
+      "train_count": 22
+    },
+    "Lower East Side": {
+      "latitude": 40.71932,
+      "longitude": -73.98965,
+      "median_price": 131.0,
+      "train_count": 211
+    },
+    "Manhattan Beach": {
+      "latitude": 40.57871,
+      "longitude": -73.95201,
+      "median_price": 75.0,
+      "train_count": 3
+    },
+    "Marble Hill": {
+      "latitude": 40.87663,
+      "longitude": -73.90921,
+      "median_price": 124.0,
+      "train_count": 4
+    },
+    "Mariners Harbor": {
+      "latitude": 40.63206,
+      "longitude": -74.15722,
+      "median_price": 80.0,
+      "train_count": 17
+    },
+    "Maspeth": {
+      "latitude": 40.72999,
+      "longitude": -73.89796,
+      "median_price": 89.0,
+      "train_count": 55
+    },
+    "Melrose": {
+      "latitude": 40.82106,
+      "longitude": -73.91471,
+      "median_price": 100.0,
+      "train_count": 12
+    },
+    "Middle Village": {
+      "latitude": 40.71945,
+      "longitude": -73.87778,
+      "median_price": 156.0,
+      "train_count": 8
+    },
+    "Midland Beach": {
+      "latitude": 40.57502,
+      "longitude": -74.09159,
+      "median_price": 137.0,
+      "train_count": 6
+    },
+    "Midtown": {
+      "latitude": 40.75054,
+      "longitude": -73.98269,
+      "median_price": 161.5,
+      "train_count": 530
+    },
+    "Midwood": {
+      "latitude": 40.61913,
+      "longitude": -73.95726,
+      "median_price": 77.0,
+      "train_count": 31
+    },
+    "Mill Basin": {
+      "latitude": 40.61152,
+      "longitude": -73.92007,
+      "median_price": 119.5,
+      "train_count": 4
+    },
+    "Morningside Heights": {
+      "latitude": 40.80534,
+      "longitude": -73.95929,
+      "median_price": 105.0,
+      "train_count": 30
+    },
+    "Morris Heights": {
+      "latitude": 40.85084,
+      "longitude": -73.92072,
+      "median_price": 49.0,
+      "train_count": 13
+    },
+    "Morris Park": {
+      "latitude": 40.85135,
+      "longitude": -73.85727,
+      "median_price": 57.5,
+      "train_count": 18
+    },
+    "Morrisania": {
+      "latitude": 40.82547,
+      "longitude": -73.91062,
+      "median_price": 100.0,
+      "train_count": 5
+    },
+    "Mott Haven": {
+      "latitude": 40.81144,
+      "longitude": -73.92383,
+      "median_price": 119.0,
+      "train_count": 42
+    },
+    "Mount Eden": {
+      "latitude": 40.84226,
+      "longitude": -73.91837,
+      "median_price": 102.5,
+      "train_count": 4
+    },
+    "Mount Hope": {
+      "latitude": 40.84808,
+      "longitude": -73.90654,
+      "median_price": 57.0,
+      "train_count": 16
+    },
+    "Murray Hill": {
+      "latitude": 40.74865,
+      "longitude": -73.97684,
+      "median_price": 140.0,
+      "train_count": 122
+    },
+    "Navy Yard": {
+      "latitude": 40.70282,
+      "longitude": -73.98001,
+      "median_price": 69.0,
+      "train_count": 1
+    },
+    "New Brighton": {
+      "latitude": 40.63966,
+      "longitude": -74.08896,
+      "median_price": 55.0,
+      "train_count": 7
+    },
+    "New Dorp Beach": {
+      "latitude": 40.56614,
+      "longitude": -74.10312,
+      "median_price": 65.0,
+      "train_count": 5
+    },
+    "New Springville": {
+      "latitude": 40.59274,
+      "longitude": -74.16128,
+      "median_price": 150.0,
+      "train_count": 3
+    },
+    "NoHo": {
+      "latitude": 40.72586,
+      "longitude": -73.99428,
+      "median_price": 185.0,
+      "train_count": 5
+    },
+    "Nolita": {
+      "latitude": 40.72146,
+      "longitude": -73.99462,
+      "median_price": 162.0,
+      "train_count": 52
+    },
+    "North Riverdale": {
+      "latitude": 40.90476,
+      "longitude": -73.90035,
+      "median_price": 115.0,
+      "train_count": 6
+    },
+    "Norwood": {
+      "latitude": 40.8752,
+      "longitude": -73.88001,
+      "median_price": 70.0,
+      "train_count": 23
+    },
+    "Oakwood": {
+      "latitude": 40.56006,
+      "longitude": -74.11898,
+      "median_price": 104.0,
+      "train_count": 6
+    },
+    "Olinville": {
+      "latitude": 40.88251,
+      "longitude": -73.86388,
+      "median_price": 89.0,
+      "train_count": 4
+    },
+    "Ozone Park": {
+      "latitude": 40.6823,
+      "longitude": -73.84706,
+      "median_price": 96.0,
+      "train_count": 37
+    },
+    "Park Slope": {
+      "latitude": 40.67438,
+      "longitude": -73.97945,
+      "median_price": 186.0,
+      "train_count": 113
+    },
+    "Parkchester": {
+      "latitude": 40.83468,
+      "longitude": -73.86827,
+      "median_price": 77.5,
+      "train_count": 18
+    },
+    "Pelham Bay": {
+      "latitude": 40.84873,
+      "longitude": -73.83079,
+      "median_price": 87.5,
+      "train_count": 6
+    },
+    "Pelham Gardens": {
+      "latitude": 40.86457,
+      "longitude": -73.84209,
+      "median_price": 89.0,
+      "train_count": 21
+    },
+    "Port Morris": {
+      "latitude": 40.80649,
+      "longitude": -73.92665,
+      "median_price": 155.0,
+      "train_count": 12
+    },
+    "Port Richmond": {
+      "latitude": 40.63307,
+      "longitude": -74.13563,
+      "median_price": 65.0,
+      "train_count": 6
+    },
+    "Prince's Bay": {
+      "latitude": 40.52266,
+      "longitude": -74.20065,
+      "median_price": 96.0,
+      "train_count": 4
+    },
+    "Prospect Heights": {
+      "latitude": 40.6783,
+      "longitude": -73.96673,
+      "median_price": 159.0,
+      "train_count": 65
+    },
+    "Prospect-Lefferts Gardens": {
+      "latitude": 40.66032,
+      "longitude": -73.95549,
+      "median_price": 119.0,
+      "train_count": 141
+    },
+    "Queens Village": {
+      "latitude": 40.71421,
+      "longitude": -73.73959,
+      "median_price": 99.0,
+      "train_count": 40
+    },
+    "Randall Manor": {
+      "latitude": 40.63542,
+      "longitude": -74.11411,
+      "median_price": 111.0,
+      "train_count": 6
+    },
+    "Red Hook": {
+      "latitude": 40.67797,
+      "longitude": -74.01154,
+      "median_price": 165.0,
+      "train_count": 23
+    },
+    "Rego Park": {
+      "latitude": 40.72763,
+      "longitude": -73.85969,
+      "median_price": 75.0,
+      "train_count": 31
+    },
+    "Richmond Hill": {
+      "latitude": 40.69426,
+      "longitude": -73.82848,
+      "median_price": 92.5,
+      "train_count": 58
+    },
+    "Richmondtown": {
+      "latitude": 40.57218,
+      "longitude": -74.12706,
+      "median_price": 74.5,
+      "train_count": 2
+    },
+    "Ridgewood": {
+      "latitude": 40.70484,
+      "longitude": -73.90547,
+      "median_price": 100.0,
+      "train_count": 107
+    },
+    "Rockaway Beach": {
+      "latitude": 40.58773,
+      "longitude": -73.81419,
+      "median_price": 111.0,
+      "train_count": 41
+    },
+    "Roosevelt Island": {
+      "latitude": 40.763,
+      "longitude": -73.95003,
+      "median_price": 104.0,
+      "train_count": 12
+    },
+    "Rosebank": {
+      "latitude": 40.61468,
+      "longitude": -74.0679,
+      "median_price": 70.0,
+      "train_count": 4
+    },
+    "Rosedale": {
+      "latitude": 40.65692,
+      "longitude": -73.73664,
+      "median_price": 111.0,
+      "train_count": 62
+    },
+    "Schuylerville": {
+      "latitude": 40.8398,
+      "longitude": -73.83156,
+      "median_price": 107.0,
+      "train_count": 2
+    },
+    "Sea Gate": {
+      "latitude": 40.57617,
+      "longitude": -74.01045,
+      "median_price": 100.5,
+      "train_count": 12
+    },
+    "Sheepshead Bay": {
+      "latitude": 40.59413,
+      "longitude": -73.95327,
+      "median_price": 107.5,
+      "train_count": 50
+    },
+    "Shore Acres": {
+      "latitude": 40.61026,
+      "longitude": -74.06651,
+      "median_price": 122.5,
+      "train_count": 8
+    },
+    "Silver Lake": {
+      "latitude": 40.61842,
+      "longitude": -74.10242,
+      "median_price": 100.0,
+      "train_count": 1
+    },
+    "SoHo": {
+      "latitude": 40.7244,
+      "longitude": -74.00244,
+      "median_price": 230.0,
+      "train_count": 92
+    },
+    "Soundview": {
+      "latitude": 40.82694,
+      "longitude": -73.86477,
+      "median_price": 87.0,
+      "train_count": 8
+    },
+    "South Beach": {
+      "latitude": 40.59146,
+      "longitude": -74.09069,
+      "median_price": 73.5,
+      "train_count": 2
+    },
+    "South Ozone Park": {
+      "latitude": 40.67144,
+      "longitude": -73.80826,
+      "median_price": 115.0,
+      "train_count": 51
+    },
+    "South Slope": {
+      "latitude": 40.66419,
+      "longitude": -73.98605,
+      "median_price": 150.0,
+      "train_count": 45
+    },
+    "Springfield Gardens": {
+      "latitude": 40.66638,
+      "longitude": -73.76036,
+      "median_price": 130.0,
+      "train_count": 74
+    },
+    "Spuyten Duyvil": {
+      "latitude": 40.88045,
+      "longitude": -73.91825,
+      "median_price": 100.0,
+      "train_count": 1
+    },
+    "St. Albans": {
+      "latitude": 40.6984,
+      "longitude": -73.76148,
+      "median_price": 96.0,
+      "train_count": 80
+    },
+    "St. George": {
+      "latitude": 40.6437,
+      "longitude": -74.08331,
+      "median_price": 105.5,
+      "train_count": 22
+    },
+    "Stapleton": {
+      "latitude": 40.62725,
+      "longitude": -74.07965,
+      "median_price": 75.0,
+      "train_count": 7
+    },
+    "Stuyvesant Town": {
+      "latitude": 40.73307,
+      "longitude": -73.97848,
+      "median_price": 102.5,
+      "train_count": 8
+    },
+    "Sunnyside": {
+      "latitude": 40.74285,
+      "longitude": -73.9184,
+      "median_price": 100.0,
+      "train_count": 95
+    },
+    "Sunset Park": {
+      "latitude": 40.6515,
+      "longitude": -74.00239,
+      "median_price": 102.0,
+      "train_count": 125
+    },
+    "Theater District": {
+      "latitude": 40.75906,
+      "longitude": -73.98445,
+      "median_price": 179.5,
+      "train_count": 72
+    },
+    "Throgs Neck": {
+      "latitude": 40.82567,
+      "longitude": -73.81973,
+      "median_price": 130.0,
+      "train_count": 17
+    },
+    "Todt Hill": {
+      "latitude": 40.60307,
+      "longitude": -74.1028,
+      "median_price": 345.0,
+      "train_count": 1
+    },
+    "Tompkinsville": {
+      "latitude": 40.63235,
+      "longitude": -74.08606,
+      "median_price": 95.0,
+      "train_count": 29
+    },
+    "Tottenville": {
+      "latitude": 40.50652,
+      "longitude": -74.24222,
+      "median_price": 218.5,
+      "train_count": 4
+    },
+    "Tremont": {
+      "latitude": 40.84346,
+      "longitude": -73.89175,
+      "median_price": 120.0,
+      "train_count": 11
+    },
+    "Tribeca": {
+      "latitude": 40.71704,
+      "longitude": -74.00698,
+      "median_price": 326.5,
+      "train_count": 34
+    },
+    "Two Bridges": {
+      "latitude": 40.71215,
+      "longitude": -73.99558,
+      "median_price": 109.5,
+      "train_count": 16
+    },
+    "Unionport": {
+      "latitude": 40.82692,
+      "longitude": -73.84877,
+      "median_price": 158.0,
+      "train_count": 7
+    },
+    "University Heights": {
+      "latitude": 40.86025,
+      "longitude": -73.90577,
+      "median_price": 87.5,
+      "train_count": 4
+    },
+    "Upper East Side": {
+      "latitude": 40.77298,
+      "longitude": -73.95526,
+      "median_price": 125.0,
+      "train_count": 442
+    },
+    "Upper West Side": {
+      "latitude": 40.78959,
+      "longitude": -73.97205,
+      "median_price": 150.0,
+      "train_count": 393
+    },
+    "Van Nest": {
+      "latitude": 40.84573,
+      "longitude": -73.86549,
+      "median_price": 159.0,
+      "train_count": 10
+    },
+    "Vinegar Hill": {
+      "latitude": 40.7021,
+      "longitude": -73.98261,
+      "median_price": 200.0,
+      "train_count": 9
+    },
+    "Wakefield": {
+      "latitude": 40.89563,
+      "longitude": -73.8517,
+      "median_price": 84.5,
+      "train_count": 36
+    },
+    "Washington Heights": {
+      "latitude": 40.84336,
+      "longitude": -73.93957,
+      "median_price": 85.0,
+      "train_count": 199
+    },
+    "West Brighton": {
+      "latitude": 40.63044,
+      "longitude": -74.11434,
+      "median_price": 62.5,
+      "train_count": 10
+    },
+    "West Farms": {
+      "latitude": 40.8424,
+      "longitude": -73.88425,
+      "median_price": 55.0,
+      "train_count": 1
+    },
+    "West Village": {
+      "latitude": 40.73484,
+      "longitude": -74.00436,
+      "median_price": 207.0,
+      "train_count": 132
+    },
+    "Westchester Square": {
+      "latitude": 40.84387,
+      "longitude": -73.84805,
+      "median_price": 70.0,
+      "train_count": 4
+    },
+    "Westerleigh": {
+      "latitude": 40.61861,
+      "longitude": -74.1344,
+      "median_price": 145.0,
+      "train_count": 2
+    },
+    "Whitestone": {
+      "latitude": 40.78302,
+      "longitude": -73.81621,
+      "median_price": 102.0,
+      "train_count": 9
+    },
+    "Williamsbridge": {
+      "latitude": 40.8791,
+      "longitude": -73.85805,
+      "median_price": 94.0,
+      "train_count": 45
+    },
+    "Williamsburg": {
+      "latitude": 40.71233,
+      "longitude": -73.95414,
+      "median_price": 150.0,
+      "train_count": 650
+    },
+    "Willowbrook": {
+      "latitude": 40.59919,
+      "longitude": -74.13389,
+      "median_price": 210.0,
+      "train_count": 1
+    },
+    "Windsor Terrace": {
+      "latitude": 40.65787,
+      "longitude": -73.97919,
+      "median_price": 155.0,
+      "train_count": 36
+    },
+    "Woodhaven": {
+      "latitude": 40.69148,
+      "longitude": -73.86238,
+      "median_price": 75.0,
+      "train_count": 49
+    },
+    "Woodlawn": {
+      "latitude": 40.8989,
+      "longitude": -73.86433,
+      "median_price": 110.0,
+      "train_count": 5
+    },
+    "Woodrow": {
+      "latitude": 40.54173,
+      "longitude": -74.19885,
+      "median_price": 82.5,
+      "train_count": 2
+    },
+    "Woodside": {
+      "latitude": 40.74416,
+      "longitude": -73.90006,
+      "median_price": 78.0,
+      "train_count": 94
+    }
+  }
+}
