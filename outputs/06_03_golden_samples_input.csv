@@ -1,0 +1,9 @@
+﻿neighbourhood_group,neighbourhood,latitude,longitude,room_type,price,minimum_nights,calculated_host_listings_count,availability_365,license,bedrooms,beds,baths
+Manhattan,Midtown,40.74479,-73.98302,Private room,80.0,30,25,365,No License,1.0,1,0.0
+Manhattan,East Village,40.73247,-73.98739,Entire home/apt,85.0,30,30,308,No License,Studio,1,1.0
+Bronx,Schuylerville,40.8395,-73.83315,Entire home/apt,169.0,30,4,365,No License,2.0,3,1.0
+Queens,Flushing,40.75802,-73.81634,Entire home/apt,129.0,30,6,0,No License,2.0,2,2.0
+Brooklyn,Crown Heights,40.67472,-73.95492,Entire home/apt,368.0,1,1,23,Registered,2.0,2,2.0
+Brooklyn,Prospect-Lefferts Gardens,40.65815,-73.95946,Private room,135.0,30,1,365,No License,1.0,1,Not specified
+Queens,Bay Terrace,40.78484,-73.79465,Private room,149.0,30,1,364,No License,1.0,2,1.0
+Manhattan,Midtown,40.75705,-73.97909,Private room,1953.0,1,2,147,Exempt,Studio,1,1.0

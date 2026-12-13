@@ -1,0 +1,202 @@
+{
+  "stage": "06-03",
+  "locked_threshold": 0.165,
+  "parity_tolerance": 1e-06,
+  "local_warnings": [
+    "第 7 筆：社區 'Bay Terrace' 未見於訓練母體，管線將自動安全降級為稀有／先驗估計。"
+  ],
+  "golden_samples": [
+    {
+      "sample_id": "GS_01",
+      "category": "High Risk (Strong Alert)",
+      "raw_serving_input": {
+        "neighbourhood_group": "Manhattan",
+        "neighbourhood": "Midtown",
+        "latitude": 40.74479,
+        "longitude": -73.98302,
+        "room_type": "Private room",
+        "price": 80.0,
+        "minimum_nights": 30,
+        "calculated_host_listings_count": 25,
+        "availability_365": 365,
+        "license": "No License",
+        "bedrooms": 1.0,
+        "beds": 1,
+        "baths": 0.0
+      },
+      "offline_prob_exact": 0.5482253,
+      "offline_prob_4dp": 0.5482,
+      "offline_label": 1,
+      "offline_decision": "High Risk",
+      "top3_shap_drivers": "calculated_host_listings_count(+0.0992), neighbourhood(+0.0566), availability_365(+0.0513)"
+    },
+    {
+      "sample_id": "GS_02",
+      "category": "High Risk (Moderate Alert)",
+      "raw_serving_input": {
+        "neighbourhood_group": "Manhattan",
+        "neighbourhood": "East Village",
+        "latitude": 40.73247,
+        "longitude": -73.98739,
+        "room_type": "Entire home/apt",
+        "price": 85.0,
+        "minimum_nights": 30,
+        "calculated_host_listings_count": 30,
+        "availability_365": 308,
+        "license": "No License",
+        "bedrooms": "Studio",
+        "beds": 1,
+        "baths": 1.0
+      },
+      "offline_prob_exact": 0.29908902,
+      "offline_prob_4dp": 0.2991,
+      "offline_label": 1,
+      "offline_decision": "High Risk",
+      "top3_shap_drivers": "calculated_host_listings_count(+0.0743), price_to_group_median_ratio(+0.0381), longitude(+0.0270)"
+    },
+    {
+      "sample_id": "GS_03",
+      "category": "Boundary Near Tau (+Side >=0.165)",
+      "raw_serving_input": {
+        "neighbourhood_group": "Bronx",
+        "neighbourhood": "Schuylerville",
+        "latitude": 40.8395,
+        "longitude": -73.83315,
+        "room_type": "Entire home/apt",
+        "price": 169.0,
+        "minimum_nights": 30,
+        "calculated_host_listings_count": 4,
+        "availability_365": 365,
+        "license": "No License",
+        "bedrooms": 2.0,
+        "beds": 3,
+        "baths": 1.0
+      },
+      "offline_prob_exact": 0.16517321,
+      "offline_prob_4dp": 0.1652,
+      "offline_label": 1,
+      "offline_decision": "High Risk",
+      "top3_shap_drivers": "availability_365(+0.0401), neighbourhood(-0.0290), calculated_host_listings_count(+0.0162)"
+    },
+    {
+      "sample_id": "GS_04",
+      "category": "Boundary Near Tau (-Side <0.165)",
+      "raw_serving_input": {
+        "neighbourhood_group": "Queens",
+        "neighbourhood": "Flushing",
+        "latitude": 40.75802,
+        "longitude": -73.81634,
+        "room_type": "Entire home/apt",
+        "price": 129.0,
+        "minimum_nights": 30,
+        "calculated_host_listings_count": 6,
+        "availability_365": 0,
+        "license": "No License",
+        "bedrooms": 2.0,
+        "beds": 2,
+        "baths": 2.0
+      },
+      "offline_prob_exact": 0.16492471,
+      "offline_prob_4dp": 0.1649,
+      "offline_label": 0,
+      "offline_decision": "Low Risk",
+      "top3_shap_drivers": "availability_365(+0.0209), neighbourhood(+0.0179), calculated_host_listings_count(+0.0114)"
+    },
+    {
+      "sample_id": "GS_05",
+      "category": "Low Risk (Safe Registered)",
+      "raw_serving_input": {
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Crown Heights",
+        "latitude": 40.67472,
+        "longitude": -73.95492,
+        "room_type": "Entire home/apt",
+        "price": 368.0,
+        "minimum_nights": 1,
+        "calculated_host_listings_count": 1,
+        "availability_365": 23,
+        "license": "Registered",
+        "bedrooms": 2.0,
+        "beds": 2,
+        "baths": 2.0
+      },
+      "offline_prob_exact": 0.02070809,
+      "offline_prob_4dp": 0.0207,
+      "offline_label": 0,
+      "offline_decision": "Low Risk",
+      "top3_shap_drivers": "availability_365(-0.0166), license_Registered(-0.0153), calculated_host_listings_count(-0.0127)"
+    },
+    {
+      "sample_id": "GS_06",
+      "category": "Boundary: Missing baths ('Not specified')",
+      "raw_serving_input": {
+        "neighbourhood_group": "Brooklyn",
+        "neighbourhood": "Prospect-Lefferts Gardens",
+        "latitude": 40.65815,
+        "longitude": -73.95946,
+        "room_type": "Private room",
+        "price": 135.0,
+        "minimum_nights": 30,
+        "calculated_host_listings_count": 1,
+        "availability_365": 365,
+        "license": "No License",
+        "bedrooms": 1.0,
+        "beds": 1,
+        "baths": "Not specified"
+      },
+      "offline_prob_exact": 0.12685741,
+      "offline_prob_4dp": 0.1269,
+      "offline_label": 0,
+      "offline_decision": "Low Risk",
+      "top3_shap_drivers": "availability_365(+0.0354), calculated_host_listings_count(-0.0261), neighbourhood(+0.0174)"
+    },
+    {
+      "sample_id": "GS_07",
+      "category": "Boundary: Unseen Neighbourhood (OOD Geo)",
+      "raw_serving_input": {
+        "neighbourhood_group": "Queens",
+        "neighbourhood": "Bay Terrace",
+        "latitude": 40.78484,
+        "longitude": -73.79465,
+        "room_type": "Private room",
+        "price": 149.0,
+        "minimum_nights": 30,
+        "calculated_host_listings_count": 1,
+        "availability_365": 364,
+        "license": "No License",
+        "bedrooms": 1.0,
+        "beds": 2,
+        "baths": 1.0
+      },
+      "offline_prob_exact": 0.13606599,
+      "offline_prob_4dp": 0.1361,
+      "offline_label": 0,
+      "offline_decision": "Low Risk",
+      "top3_shap_drivers": "availability_365(+0.0311), calculated_host_listings_count(-0.0217), availability_ratio(+0.0118)"
+    },
+    {
+      "sample_id": "GS_08",
+      "category": "Boundary: High Price + 'Studio' String",
+      "raw_serving_input": {
+        "neighbourhood_group": "Manhattan",
+        "neighbourhood": "Midtown",
+        "latitude": 40.75705,
+        "longitude": -73.97909,
+        "room_type": "Private room",
+        "price": 1953.0,
+        "minimum_nights": 1,
+        "calculated_host_listings_count": 2,
+        "availability_365": 147,
+        "license": "Exempt",
+        "bedrooms": "Studio",
+        "beds": 1,
+        "baths": 1.0
+      },
+      "offline_prob_exact": 0.11567894,
+      "offline_prob_4dp": 0.1157,
+      "offline_label": 0,
+      "offline_decision": "Low Risk",
+      "top3_shap_drivers": "license_Exempt(+0.0356), neighbourhood(+0.0255), price_per_bed(-0.0199)"
+    }
+  ]
+}
