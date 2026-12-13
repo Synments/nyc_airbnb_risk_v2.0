@@ -2,6 +2,15 @@
 
 本檔案依循精簡里程碑原則，僅於階段切換、資料定義變更或模型重大調整時留存紀錄。
 
+## [Stage 5] - 2026-12-13
+
+### Added
+
+* 完成獨立測試集單次解封唯讀最終評估 (`05-01`)：以 `src/evaluate_test.py` 首度唯讀解封 `data/processed/test_sealed/test.parquet` (`3,402` 筆、`2,160` 位全新未見房東，跨集房東與房源交集皆為 `0`)，直接載入階段 4 定案產物 `artifacts/best_model.joblib` 與鎖定門檻 `decision_threshold = 0.165` (`uncalibrated`) 執行單次推論；取得 `PR-AUC = 0.2713` (`Boot CI95: [0.2394, 0.3074]`, 判定 `STABLE`)、`ROC-AUC = 0.7169`、`Brier = 0.11218`、`ECE = 0.01818` 及 `Recall@0.165 = 54.20%` (`Precision = 26.27%`, `Alert Rate = 28.87%`)，全程嚴守零反向調校原則。
+* 完成誤差案例拆解、敏感屬性公平性審計與冷啟動選擇偏誤揭露 (`05-02`)：以 `src/error_and_subgroup_analysis.py` 量化行政區 (`DPD = 32.52%`, `EOD = 44.20%`) 與定價區間 (`DPD = 30.80%`, `FPR Diff = 32.70%`) 公平性差距；歸納三大結構性失效成因 (`FN` 落於 `[4.4, 4.5)` 邊界 `32.57%`、未觀測軟性營運因子缺失、`FP` 商業代管／豁免佔 `50.69%`)，並量化無評分冷啟動池商業代管佔比 (`33.66%`) 所致之 `+17.51%` 預警率偏移。
+* 完成全域與局部模型可解釋性審查 (`05-03`)：漸進補裝 `shap` 並更新跨平臺 `requirements.txt`；以 `src/explainability.py` 計算原始 13 欄置換特徵重要性 (`neighbourhood`、`license`、`availability_365` 居前三)、4 項核心特徵 1D PDP 與機率空間精確 `SoftBlend` TreeSHAP (`Max_Err = 0.000643 PASS`)，確認無殘留外洩或異常捷徑 (`Top1 = 15.71%`) 且 12 項領域衍生特徵總貢獻達 `34.20%`，嚴守 `Attribution != Causality` 原則。
+* 彙整產出階段 5 必要交付物總報告 `docs/evaluation_and_xai.md` 與 7 張發表級圖表 (`05_01_fig1..05_03_fig3.png`)，確認端到端產物備妥交接階段 6 Streamlit 原型部署，完成階段 5 總驗收 (`05-04`)。
+
 ## [Stage 4] - 2026-12-13
 
 ### Added
