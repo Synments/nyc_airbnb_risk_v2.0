@@ -1,0 +1,130 @@
+{
+  "stage": "05-01",
+  "protocol": "single_shot_unsealing_read_only",
+  "model_artifact": "artifacts/best_model.joblib",
+  "locked_threshold": 0.165,
+  "calibration_method": "uncalibrated",
+  "test_rows": 3402,
+  "test_unique_hosts": 2160,
+  "test_positive_count": 476,
+  "test_positive_rate": 0.1399,
+  "batch_infer_ms": 182.7,
+  "test_metrics": {
+    "pr_auc": 0.2713,
+    "pr_auc_boot_ci95": [
+      0.2394,
+      0.3074
+    ],
+    "roc_auc": 0.7169,
+    "roc_auc_boot_ci95": [
+      0.6938,
+      0.7392
+    ],
+    "brier_score": 0.11218,
+    "ece_10bins": 0.01818,
+    "mean_pred_prob": 0.1385
+  },
+  "stage4_cv_reference": {
+    "cv_pr_auc_mean": 0.2892,
+    "cv_pr_auc_sd": 0.0506,
+    "cv_pr_auc_ci95": [
+      0.2264,
+      0.352
+    ],
+    "oof_roc_auc": 0.7011,
+    "oof_brier": 0.11223,
+    "oof_ece": 0.00736,
+    "baseline_floor_pr_auc": 0.2707
+  },
+  "generalization_delta_pr_auc": -0.0179,
+  "generalization_status": "STABLE (Within or Above Stage 4 CV 95% CI)",
+  "locked_threshold_metrics": {
+    "Threshold_Policy": "Locked Stage 4 Tau",
+    "Tau": 0.165,
+    "Recall": 0.542,
+    "Precision": 0.2627,
+    "F1": 0.3539,
+    "F1.5": 0.4084,
+    "F2.0": 0.447,
+    "FPR": 0.2474,
+    "Specificity": 0.7526,
+    "Alert_Rate_%": 28.87,
+    "TP": 258,
+    "FP": 724,
+    "FN": 218,
+    "TN": 2202
+  },
+  "default_threshold_ref": {
+    "Threshold_Policy": "Default 0.50 (Ref)",
+    "Tau": 0.5,
+    "Recall": 0.0084,
+    "Precision": 0.5,
+    "F1": 0.0165,
+    "F1.5": 0.012,
+    "F2.0": 0.0105,
+    "FPR": 0.0014,
+    "Specificity": 0.9986,
+    "Alert_Rate_%": 0.24,
+    "TP": 4,
+    "FP": 4,
+    "FN": 472,
+    "TN": 2922
+  },
+  "ood_stress_slices": [
+    {
+      "Stress_Slice": "All Test Set (Reference)",
+      "N": 3402,
+      "Pos_Rate_%": 13.99,
+      "PR_AUC": 0.2713,
+      "PR_Lift_vs_Prior": 1.94,
+      "ROC_AUC": 0.7169,
+      "Brier": 0.1122,
+      "Recall_at_Tau": 0.542,
+      "Delta_PR_vs_All": 0.0
+    },
+    {
+      "Stress_Slice": "Unseen Neighbourhoods (OOD Geo)",
+      "N": 8,
+      "Pos_Rate_%": 0.0,
+      "PR_AUC": "N/A",
+      "PR_Lift_vs_Prior": "N/A",
+      "ROC_AUC": "N/A",
+      "Brier": "N/A",
+      "Recall_at_Tau": "N/A",
+      "Delta_PR_vs_All": "N/A"
+    },
+    {
+      "Stress_Slice": "Long-Term Rule (>=30 nights)",
+      "N": 2917,
+      "Pos_Rate_%": 12.99,
+      "PR_AUC": 0.2172,
+      "PR_Lift_vs_Prior": 1.67,
+      "ROC_AUC": 0.6804,
+      "Brier": 0.1091,
+      "Recall_at_Tau": 0.4749,
+      "Delta_PR_vs_All": -0.0541
+    },
+    {
+      "Stress_Slice": "Commercial Hosts (>=10 listings)",
+      "N": 473,
+      "Pos_Rate_%": 27.27,
+      "PR_AUC": 0.3403,
+      "PR_Lift_vs_Prior": 1.25,
+      "ROC_AUC": 0.6101,
+      "Brier": 0.1956,
+      "Recall_at_Tau": 0.9225,
+      "Delta_PR_vs_All": 0.069
+    },
+    {
+      "Stress_Slice": "High Price Tail (>Train P90=$300)",
+      "N": 325,
+      "Pos_Rate_%": 12.31,
+      "PR_AUC": 0.3198,
+      "PR_Lift_vs_Prior": 2.6,
+      "ROC_AUC": 0.7286,
+      "Brier": 0.0998,
+      "Recall_at_Tau": 0.35,
+      "Delta_PR_vs_All": 0.0485
+    }
+  ]
+}
