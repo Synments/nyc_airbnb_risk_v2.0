@@ -1,13 +1,13 @@
 # ==============================================================================
 # 專案集中式組態檔 (Single Source of Truth)
 # 專案代號：nyc_airbnb_risk_v2.0
-# 最後對齊進度：階段 4 (04-04) 機率校準驗證與唯一決策門檻鎖定完成
+# 最後對齊進度：階段 4 (04-05) 實驗紀錄彙整與最終端到端模型定案封裝完成
 # ==============================================================================
 
 project:
   name: "nyc_airbnb_risk_v2.0"
   title: "無評分與新上架房源品質風險預測"
-  stage: "stage4_04_04_postprocessing_locked"
+  stage: "stage4_04_05_final_model_exported"
 
 reproducibility:
   random_seed: 42
@@ -21,6 +21,9 @@ paths:
   processed_dir: "data/processed"
   sealed_test_dir: "data/processed/test_sealed"
   artifacts_dir: "artifacts"
+  best_model_artifact: "artifacts/best_model.joblib"
+  best_model_meta: "artifacts/best_model_meta.json"
+  experiment_log: "outputs/experiment_log.csv"
   outputs: "outputs"
   figures: "outputs/figures"
 
@@ -79,3 +82,4 @@ postprocessing:
   calibration_rationale: "Native regularized ensemble achieves lowest OOF Brier (0.11223) and ECE (0.00736) under unweighted prior."
   locked_threshold: 0.165
   threshold_policy: "cost_valley_recall_balanced_max_f1"
+  hyperparams_source: "artifacts/best_model_meta.json"
