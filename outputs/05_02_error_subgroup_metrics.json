@@ -1,0 +1,346 @@
+{
+  "stage": "05-02",
+  "locked_threshold": 0.165,
+  "train_price_quartiles": {
+    "q25": 82.0,
+    "q50": 125.0,
+    "q75": 195.0
+  },
+  "fairness_borough": {
+    "dimension": "neighbourhood_group",
+    "evaluated_groups": [
+      "Manhattan",
+      "Brooklyn",
+      "Queens",
+      "Bronx"
+    ],
+    "excluded_small_groups_N_lt_30": [
+      "Staten Island"
+    ],
+    "demographic_parity_diff_pct": 32.52,
+    "equal_opportunity_diff_tpr_pct": 44.2,
+    "fpr_diff_pct": 27.47,
+    "equalized_odds_diff_pct": 44.2,
+    "alert_rate_span": "Manhattan vs. Brooklyn",
+    "tpr_span": "Manhattan vs. Brooklyn"
+  },
+  "fairness_price_tier": {
+    "dimension": "price_tier",
+    "evaluated_groups": [
+      "Budget (<=$82)",
+      "Mid-Low ($82-$125)",
+      "Mid-High ($125-$195)",
+      "Premium (>$195)"
+    ],
+    "excluded_small_groups_N_lt_30": [],
+    "demographic_parity_diff_pct": 30.8,
+    "equal_opportunity_diff_tpr_pct": 13.29,
+    "fpr_diff_pct": 32.7,
+    "equalized_odds_diff_pct": 32.7,
+    "alert_rate_span": "Budget (<=$82) vs. Premium (>$195)",
+    "tpr_span": "Budget (<=$82) vs. Premium (>$195)"
+  },
+  "borough_slices": [
+    {
+      "Subgroup": "Manhattan",
+      "N": 1236,
+      "Pos_N": 245,
+      "Pos_Rate_%": 19.82,
+      "PR_AUC": 0.3725,
+      "ROC_AUC": 0.7276,
+      "Brier": 0.1441,
+      "Alert_Rate_%": 44.82,
+      "TPR_Recall_%": 71.84,
+      "FPR_%": 38.14,
+      "Precision_%": 31.77
+    },
+    {
+      "Subgroup": "Brooklyn",
+      "N": 1285,
+      "Pos_N": 123,
+      "Pos_Rate_%": 9.57,
+      "PR_AUC": 0.218,
+      "ROC_AUC": 0.7123,
+      "Brier": 0.0822,
+      "Alert_Rate_%": 12.3,
+      "TPR_Recall_%": 27.64,
+      "FPR_%": 10.67,
+      "Precision_%": 21.52
+    },
+    {
+      "Subgroup": "Queens",
+      "N": 674,
+      "Pos_N": 84,
+      "Pos_Rate_%": 12.46,
+      "PR_AUC": 0.1592,
+      "ROC_AUC": 0.6358,
+      "Brier": 0.114,
+      "Alert_Rate_%": 30.12,
+      "TPR_Recall_%": 45.24,
+      "FPR_%": 27.97,
+      "Precision_%": 18.72
+    },
+    {
+      "Subgroup": "Bronx",
+      "N": 154,
+      "Pos_N": 21,
+      "Pos_Rate_%": 13.64,
+      "PR_AUC": 0.2284,
+      "ROC_AUC": 0.5815,
+      "Brier": 0.1165,
+      "Alert_Rate_%": 35.71,
+      "TPR_Recall_%": 42.86,
+      "FPR_%": 34.59,
+      "Precision_%": 16.36
+    },
+    {
+      "Subgroup": "Staten Island",
+      "N": 53,
+      "Pos_N": 3,
+      "Pos_Rate_%": 5.66,
+      "PR_AUC": 0.0866,
+      "ROC_AUC": 0.56,
+      "Brier": 0.0597,
+      "Alert_Rate_%": 22.64,
+      "TPR_Recall_%": 33.33,
+      "FPR_%": 22.0,
+      "Precision_%": 8.33
+    }
+  ],
+  "price_tier_slices": [
+    {
+      "Subgroup": "Budget (<=$82)",
+      "N": 848,
+      "Pos_N": 143,
+      "Pos_Rate_%": 16.86,
+      "PR_AUC": 0.2001,
+      "ROC_AUC": 0.5965,
+      "Brier": 0.1439,
+      "Alert_Rate_%": 48.94,
+      "TPR_Recall_%": 58.74,
+      "FPR_%": 46.95,
+      "Precision_%": 20.24
+    },
+    {
+      "Subgroup": "Mid-Low ($82-$125)",
+      "N": 849,
+      "Pos_N": 104,
+      "Pos_Rate_%": 12.25,
+      "PR_AUC": 0.303,
+      "ROC_AUC": 0.7245,
+      "Brier": 0.0986,
+      "Alert_Rate_%": 23.79,
+      "TPR_Recall_%": 55.77,
+      "FPR_%": 19.33,
+      "Precision_%": 28.71
+    },
+    {
+      "Subgroup": "Mid-High ($125-$195)",
+      "N": 823,
+      "Pos_N": 119,
+      "Pos_Rate_%": 14.46,
+      "PR_AUC": 0.3451,
+      "ROC_AUC": 0.7534,
+      "Brier": 0.1112,
+      "Alert_Rate_%": 24.91,
+      "TPR_Recall_%": 55.46,
+      "FPR_%": 19.74,
+      "Precision_%": 32.2
+    },
+    {
+      "Subgroup": "Premium (>$195)",
+      "N": 882,
+      "Pos_N": 110,
+      "Pos_Rate_%": 12.47,
+      "PR_AUC": 0.4321,
+      "ROC_AUC": 0.759,
+      "Brier": 0.0957,
+      "Alert_Rate_%": 18.14,
+      "TPR_Recall_%": 45.45,
+      "FPR_%": 14.25,
+      "Precision_%": 31.25
+    }
+  ],
+  "room_type_slices": [
+    {
+      "Subgroup": "Entire home/apt",
+      "N": 1960,
+      "Pos_N": 249,
+      "Pos_Rate_%": 12.7,
+      "PR_AUC": 0.2673,
+      "ROC_AUC": 0.7135,
+      "Brier": 0.1032,
+      "Alert_Rate_%": 24.74,
+      "TPR_Recall_%": 51.0,
+      "FPR_%": 20.92,
+      "Precision_%": 26.19
+    },
+    {
+      "Subgroup": "Private room",
+      "N": 1392,
+      "Pos_N": 220,
+      "Pos_Rate_%": 15.8,
+      "PR_AUC": 0.2845,
+      "ROC_AUC": 0.7132,
+      "Brier": 0.1248,
+      "Alert_Rate_%": 34.12,
+      "TPR_Recall_%": 57.27,
+      "FPR_%": 29.78,
+      "Precision_%": 26.53
+    },
+    {
+      "Subgroup": "Shared room",
+      "N": 50,
+      "Pos_N": 7,
+      "Pos_Rate_%": 14.0,
+      "PR_AUC": 0.432,
+      "ROC_AUC": 0.6811,
+      "Brier": 0.1119,
+      "Alert_Rate_%": 44.0,
+      "TPR_Recall_%": 71.43,
+      "FPR_%": 39.53,
+      "Precision_%": 22.73
+    }
+  ],
+  "license_slices": [
+    {
+      "Subgroup": "Exempt",
+      "N": 309,
+      "Pos_N": 104,
+      "Pos_Rate_%": 33.66,
+      "PR_AUC": 0.5501,
+      "ROC_AUC": 0.7193,
+      "Brier": 0.2092,
+      "Alert_Rate_%": 67.64,
+      "TPR_Recall_%": 83.65,
+      "FPR_%": 59.51,
+      "Precision_%": 41.63
+    },
+    {
+      "Subgroup": "No License",
+      "N": 2894,
+      "Pos_N": 367,
+      "Pos_Rate_%": 12.68,
+      "PR_AUC": 0.2021,
+      "ROC_AUC": 0.6722,
+      "Brier": 0.1079,
+      "Alert_Rate_%": 26.57,
+      "TPR_Recall_%": 46.05,
+      "FPR_%": 23.74,
+      "Precision_%": 21.98
+    },
+    {
+      "Subgroup": "Registered",
+      "N": 199,
+      "Pos_N": 5,
+      "Pos_Rate_%": 2.51,
+      "PR_AUC": 0.3891,
+      "ROC_AUC": 0.8691,
+      "Brier": 0.0233,
+      "Alert_Rate_%": 2.01,
+      "TPR_Recall_%": 40.0,
+      "FPR_%": 1.03,
+      "Precision_%": 50.0
+    }
+  ],
+  "error_quadrant_profile": [
+    {
+      "Quadrant": "TP (Correct High)",
+      "N": 258,
+      "Mean_Prob": 0.2688,
+      "Median_Price": 119.0,
+      "Med_Host_Cnt": 9.0,
+      "Comm_Host_%": 46.1,
+      "Exempt_Lic_%": 33.7,
+      "Med_Avail_365": 270.0,
+      "Near_4.5_Band_%": 20.9,
+      "Low_Rev_<=5_%": 29.8
+    },
+    {
+      "Quadrant": "FP (False Alarm)",
+      "N": 724,
+      "Mean_Prob": 0.2471,
+      "Median_Price": 90.5,
+      "Med_Host_Cnt": 7.0,
+      "Comm_Host_%": 41.0,
+      "Exempt_Lic_%": 16.9,
+      "Med_Avail_365": 323.0,
+      "Near_4.5_Band_%": 13.0,
+      "Low_Rev_<=5_%": 21.1
+    },
+    {
+      "Quadrant": "FN (Missed High)",
+      "N": 218,
+      "Mean_Prob": 0.1116,
+      "Median_Price": 128.5,
+      "Med_Host_Cnt": 1.0,
+      "Comm_Host_%": 4.6,
+      "Exempt_Lic_%": 7.8,
+      "Med_Avail_365": 179.0,
+      "Near_4.5_Band_%": 32.6,
+      "Low_Rev_<=5_%": 20.2
+    },
+    {
+      "Quadrant": "TN (Correct Low)",
+      "N": 2202,
+      "Mean_Prob": 0.0902,
+      "Median_Price": 140.0,
+      "Med_Host_Cnt": 1.0,
+      "Comm_Host_%": 2.1,
+      "Exempt_Lic_%": 3.8,
+      "Med_Avail_365": 178.5,
+      "Near_4.5_Band_%": 6.8,
+      "Low_Rev_<=5_%": 11.3
+    }
+  ],
+  "root_cause_highlights": {
+    "fn_near_4.4_to_4.5_pct": 32.57,
+    "fp_near_4.5_to_4.6_pct": 12.98,
+    "fn_low_review_le5_pct": 20.18,
+    "fp_commercial_or_exempt_pct": 50.69
+  },
+  "cold_start_selection_bias": [
+    {
+      "Metric_Dimension": "Sample Size (N)",
+      "Modeling_Train_Pool": "13,604",
+      "Cold_Start_Pool": "3,752",
+      "Shift_Observation": "冷啟動母體佔全資料 18.07%"
+    },
+    {
+      "Metric_Dimension": "Median Price (USD)",
+      "Modeling_Train_Pool": "$125.0",
+      "Cold_Start_Pool": "$129.0",
+      "Shift_Observation": "差值 +4.0 USD"
+    },
+    {
+      "Metric_Dimension": "Commercial Host (>=10 listings) %",
+      "Modeling_Train_Pool": "13.39%",
+      "Cold_Start_Pool": "33.66%",
+      "Shift_Observation": "商業多房源於冷啟動池佔比差異"
+    },
+    {
+      "Metric_Dimension": "License = Exempt %",
+      "Modeling_Train_Pool": "10.63%",
+      "Cold_Start_Pool": "10.13%",
+      "Shift_Observation": "執照豁免房源結構偏移"
+    },
+    {
+      "Metric_Dimension": "Long-Term (>=30 nights) %",
+      "Modeling_Train_Pool": "83.92%",
+      "Cold_Start_Pool": "88.91%",
+      "Shift_Observation": "長租法規型態佔比變化"
+    },
+    {
+      "Metric_Dimension": "Mean Predicted Risk Prob",
+      "Modeling_Train_Pool": "0.1400",
+      "Cold_Start_Pool": "0.1814",
+      "Shift_Observation": "差值 +0.0414"
+    },
+    {
+      "Metric_Dimension": "Flagged High-Risk Rate (tau=0.165)",
+      "Modeling_Train_Pool": "28.23%",
+      "Cold_Start_Pool": "45.74%",
+      "Shift_Observation": "冷啟動預警率差值 +17.51%"
+    }
+  ]
+}
