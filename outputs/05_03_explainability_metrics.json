@@ -1,0 +1,330 @@
+{
+  "stage": "05-03",
+  "model": "SoftBlend (0.5 XGBoost + 0.5 LightGBM)",
+  "shap_space": "probability (interventional, n_bg=100)",
+  "shap_base_value": 0.13333,
+  "shap_efficiency_max_abs_err": 0.000643,
+  "residual_leakage_audit": {
+    "top1_feature": "calculated_host_listings_count",
+    "top1_shap_share_pct": 15.71,
+    "engineered_features_total_shap_share_pct": 34.24,
+    "shortcut_or_leakage_alert": false
+  },
+  "permutation_importance_raw13": [
+    {
+      "Raw_Feature": "neighbourhood",
+      "PR_AUC_Drop_Mean": 0.0252,
+      "PR_AUC_Drop_SD": 0.00506
+    },
+    {
+      "Raw_Feature": "license",
+      "PR_AUC_Drop_Mean": 0.02388,
+      "PR_AUC_Drop_SD": 0.00215
+    },
+    {
+      "Raw_Feature": "availability_365",
+      "PR_AUC_Drop_Mean": 0.02341,
+      "PR_AUC_Drop_SD": 0.00508
+    },
+    {
+      "Raw_Feature": "longitude",
+      "PR_AUC_Drop_Mean": 0.02033,
+      "PR_AUC_Drop_SD": 0.00479
+    },
+    {
+      "Raw_Feature": "price",
+      "PR_AUC_Drop_Mean": 0.01761,
+      "PR_AUC_Drop_SD": 0.0119
+    },
+    {
+      "Raw_Feature": "calculated_host_listings_count",
+      "PR_AUC_Drop_Mean": 0.01632,
+      "PR_AUC_Drop_SD": 0.0075
+    },
+    {
+      "Raw_Feature": "room_type",
+      "PR_AUC_Drop_Mean": 0.01149,
+      "PR_AUC_Drop_SD": 0.00185
+    },
+    {
+      "Raw_Feature": "latitude",
+      "PR_AUC_Drop_Mean": 0.01065,
+      "PR_AUC_Drop_SD": 0.00352
+    },
+    {
+      "Raw_Feature": "neighbourhood_group",
+      "PR_AUC_Drop_Mean": 0.00848,
+      "PR_AUC_Drop_SD": 0.00184
+    },
+    {
+      "Raw_Feature": "minimum_nights",
+      "PR_AUC_Drop_Mean": 0.00772,
+      "PR_AUC_Drop_SD": 0.00067
+    },
+    {
+      "Raw_Feature": "bedrooms",
+      "PR_AUC_Drop_Mean": 0.0043,
+      "PR_AUC_Drop_SD": 0.00219
+    },
+    {
+      "Raw_Feature": "beds",
+      "PR_AUC_Drop_Mean": -0.00329,
+      "PR_AUC_Drop_SD": 0.0024
+    },
+    {
+      "Raw_Feature": "baths",
+      "PR_AUC_Drop_Mean": -0.00433,
+      "PR_AUC_Drop_SD": 0.00151
+    }
+  ],
+  "global_shap_top20": [
+    {
+      "Feature": "calculated_host_listings_count",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.02446,
+      "SHAP_Share_%": 15.71,
+      "Native_Gain_Share_%": 9.69,
+      "Corr_Feat_SHAP": 0.535,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "availability_365",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.01909,
+      "SHAP_Share_%": 12.26,
+      "Native_Gain_Share_%": 8.43,
+      "Corr_Feat_SHAP": 0.38,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "neighbourhood",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.018,
+      "SHAP_Share_%": 11.56,
+      "Native_Gain_Share_%": 5.67,
+      "Corr_Feat_SHAP": 0.852,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "price_to_group_median_ratio",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00872,
+      "SHAP_Share_%": 5.6,
+      "Native_Gain_Share_%": 3.23,
+      "Corr_Feat_SHAP": -0.195,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "price",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00846,
+      "SHAP_Share_%": 5.43,
+      "Native_Gain_Share_%": 2.77,
+      "Corr_Feat_SHAP": -0.218,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "price_per_bedroom",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00759,
+      "SHAP_Share_%": 4.87,
+      "Native_Gain_Share_%": 3.4,
+      "Corr_Feat_SHAP": -0.397,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "price_per_bed",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.0073,
+      "SHAP_Share_%": 4.69,
+      "Native_Gain_Share_%": 4.24,
+      "Corr_Feat_SHAP": -0.385,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "availability_ratio",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00708,
+      "SHAP_Share_%": 4.55,
+      "Native_Gain_Share_%": 3.88,
+      "Corr_Feat_SHAP": 0.279,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "license_Exempt",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00586,
+      "SHAP_Share_%": 3.77,
+      "Native_Gain_Share_%": 2.66,
+      "Corr_Feat_SHAP": 0.961,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "longitude",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00575,
+      "SHAP_Share_%": 3.69,
+      "Native_Gain_Share_%": 3.62,
+      "Corr_Feat_SHAP": -0.151,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "dist_to_midtown_km",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00543,
+      "SHAP_Share_%": 3.49,
+      "Native_Gain_Share_%": 3.36,
+      "Corr_Feat_SHAP": -0.669,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "is_commercial_host",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00474,
+      "SHAP_Share_%": 3.04,
+      "Native_Gain_Share_%": 14.83,
+      "Corr_Feat_SHAP": 0.97,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "neighbourhood_group_Brooklyn",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00421,
+      "SHAP_Share_%": 2.7,
+      "Native_Gain_Share_%": 2.16,
+      "Corr_Feat_SHAP": -0.961,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "latitude",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00419,
+      "SHAP_Share_%": 2.69,
+      "Native_Gain_Share_%": 2.93,
+      "Corr_Feat_SHAP": 0.398,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "is_multi_host",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00402,
+      "SHAP_Share_%": 2.58,
+      "Native_Gain_Share_%": 7.79,
+      "Corr_Feat_SHAP": 0.945,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    },
+    {
+      "Feature": "price_diff_from_group_median",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.0035,
+      "SHAP_Share_%": 2.25,
+      "Native_Gain_Share_%": 3.75,
+      "Corr_Feat_SHAP": -0.171,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "room_type_Entire home/apt",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00346,
+      "SHAP_Share_%": 2.22,
+      "Native_Gain_Share_%": 2.88,
+      "Corr_Feat_SHAP": -0.813,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "baths_per_bedroom",
+      "Source": "Engineered",
+      "Mean_Abs_SHAP": 0.00319,
+      "SHAP_Share_%": 2.05,
+      "Native_Gain_Share_%": 1.99,
+      "Corr_Feat_SHAP": -0.866,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "license_Registered",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00315,
+      "SHAP_Share_%": 2.02,
+      "Native_Gain_Share_%": 2.35,
+      "Corr_Feat_SHAP": -0.973,
+      "Effect_Direction": "Higher -> Lower Risk (-)"
+    },
+    {
+      "Feature": "neighbourhood_group_Manhattan",
+      "Source": "Base/Encoded",
+      "Mean_Abs_SHAP": 0.00187,
+      "SHAP_Share_%": 1.2,
+      "Native_Gain_Share_%": 2.64,
+      "Corr_Feat_SHAP": 0.923,
+      "Effect_Direction": "Higher -> Higher Risk (+)"
+    }
+  ],
+  "pdp_summary": [
+    {
+      "Feature": "calculated_host_listings_count",
+      "Grid_Min": 1.0,
+      "Pred_at_Min": 0.1047,
+      "Grid_Max": 100.0,
+      "Pred_at_Max": 0.2107,
+      "Pred_Span": 0.1061,
+      "Direction": "Increasing"
+    },
+    {
+      "Feature": "availability_365",
+      "Grid_Min": 0.0,
+      "Pred_at_Min": 0.1623,
+      "Grid_Max": 365.0,
+      "Pred_at_Max": 0.1843,
+      "Pred_Span": 0.0877,
+      "Direction": "Increasing"
+    },
+    {
+      "Feature": "price",
+      "Grid_Min": 40.0,
+      "Pred_at_Min": 0.2531,
+      "Grid_Max": 600.0,
+      "Pred_at_Max": 0.1004,
+      "Pred_Span": 0.1528,
+      "Direction": "Decreasing"
+    },
+    {
+      "Feature": "minimum_nights",
+      "Grid_Min": 1.0,
+      "Pred_at_Min": 0.1461,
+      "Grid_Max": 90.0,
+      "Pred_at_Max": 0.1408,
+      "Pred_Span": 0.0186,
+      "Direction": "Decreasing"
+    }
+  ],
+  "local_cases_summary": [
+    {
+      "Case": "Case A",
+      "True_y": 1,
+      "Pred_Prob": 0.5369,
+      "Top_Risk_Pushers (+)": "calculated_host_listings_count(+0.096), license_Exempt(+0.076), neighbourhood(+0.072)",
+      "Top_Risk_Reducers (-)": "price(-0.010), price_to_group_median_ratio(-0.008), price_per_bed(-0.005)"
+    },
+    {
+      "Case": "Case B",
+      "True_y": 0,
+      "Pred_Prob": 0.0207,
+      "Top_Risk_Pushers (+)": "room_type_Private room(+0.000), beds_per_bedroom(+0.000), neighbourhood_is_rare(+0.000)",
+      "Top_Risk_Reducers (-)": "availability_365(-0.017), license_Registered(-0.015), calculated_host_listings_count(-0.013)"
+    },
+    {
+      "Case": "Case C",
+      "True_y": 0,
+      "Pred_Prob": 0.5482,
+      "Top_Risk_Pushers (+)": "calculated_host_listings_count(+0.099), neighbourhood(+0.057), availability_365(+0.051)",
+      "Top_Risk_Reducers (-)": "price_to_group_median_ratio(-0.005), license_Exempt(-0.003), beds_per_bedroom(-0.003)"
+    },
+    {
+      "Case": "Case D",
+      "True_y": 1,
+      "Pred_Prob": 0.0362,
+      "Top_Risk_Pushers (+)": "license_Registered(+0.001), room_type_Private room(+0.000), latitude(+0.000)",
+      "Top_Risk_Reducers (-)": "availability_365(-0.021), calculated_host_listings_count(-0.016), neighbourhood(-0.013)"
+    }
+  ]
+}
