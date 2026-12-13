@@ -1,13 +1,14 @@
 # ==============================================================================
 # 專案集中式組態檔 (Single Source of Truth)
 # 專案代號：nyc_airbnb_risk_v2.0
-# 最後對齊進度：階段 4 (04-05) 實驗紀錄彙整與最終端到端模型定案封裝完成
+# 最後對齊進度：階段 6 (06-04) 全專案結案總驗收完成 (ML Universal SOP v3.0)
 # ==============================================================================
 
 project:
   name: "nyc_airbnb_risk_v2.0"
   title: "無評分與新上架房源品質風險預測"
-  stage: "stage4_04_05_final_model_exported"
+  stage: "stage6_06_04_completed_signed_off"
+  live_demo_url: "https://nycairbnbriskv20-jzqwnxkz5wm6q3gvml56ks.streamlit.app/"
 
 reproducibility:
   random_seed: 42
@@ -70,7 +71,7 @@ evaluation:
     - "brier_score"
     - "roc_auc"
   threshold_optimization_bias: "recall_oriented_f_beta"
-  # 04-04 於 5 折 OOF 驗證集鎖定之唯一決策門檻 (進入階段 5 嚴禁回頭微調)
+  # 04-04 於 5 折 OOF 驗證集鎖定之唯一決策門檻 (階段 5 盲測與階段 6 部署完全一致)
   decision_threshold: 0.165
 
 postprocessing:
