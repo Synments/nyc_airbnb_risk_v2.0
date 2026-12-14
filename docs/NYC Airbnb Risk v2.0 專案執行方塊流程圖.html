@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYC Airbnb Risk v2.0 — 專案執行方塊流程圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 28px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .toolbar {
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 3px;
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .theme-btn.active {
+      background-color: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .canvas-wrapper {
+      width: 100%;
+      max-width: 1020px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 深色模式配色覆寫 (保留原本 SVG 向量結構，同步轉換所有方塊、文字與流程線) */
+    html[data-theme="dark"] body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    html[data-theme="dark"] .theme-toggle {
+      background-color: #1e293b;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .theme-btn {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .theme-btn.active {
+      background-color: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .canvas-wrapper {
+      background-color: #0f172a;
+      border-color: #1e293b;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="dark"] svg rect[fill="#ffffff"] {
+      fill: #1e293b;
+    }
+    html[data-theme="dark"] svg path[fill="#f1f5f9"] {
+      fill: #273549;
+    }
+    html[data-theme="dark"] svg rect[fill="#f8fafc"] {
+      fill: #1e293b;
+    }
+    html[data-theme="dark"] svg text[fill="#0f172a"] {
+      fill: #f8fafc;
+    }
+    html[data-theme="dark"] svg text[fill="#334155"] {
+      fill: #cbd5e1;
+    }
+    html[data-theme="dark"] svg text[fill="#64748b"] {
+      fill: #94a3b8;
+    }
+    html[data-theme="dark"] svg text[fill="#475569"] {
+      fill: #cbd5e1;
+    }
+    html[data-theme="dark"] svg path[fill="#475569"] {
+      fill: #94a3b8;
+    }
+    html[data-theme="dark"] svg line[stroke="#475569"] {
+      stroke: #94a3b8;
+    }
+    html[data-theme="dark"] svg rect[stroke="#334155"] {
+      stroke: #475569;
+    }
+    html[data-theme="dark"] svg line[stroke="#e2e8f0"],
+    html[data-theme="dark"] svg line[stroke="#cbd5e1"],
+    html[data-theme="dark"] svg rect[stroke="#cbd5e1"] {
+      stroke: #334155;
+    }
+    /* 階段 3~5 青綠色區塊深色適配 */
+    html[data-theme="dark"] svg rect[stroke="#0f766e"] {
+      stroke: #14b8a6;
+    }
+    html[data-theme="dark"] svg path[fill="#f0fdfa"] {
+      fill: #133c39;
+    }
+    html[data-theme="dark"] svg line[stroke="#99f6e4"] {
+      stroke: #115e59;
+    }
+    html[data-theme="dark"] svg text[fill="#115e59"] {
+      fill: #5eead4;
+    }
+    /* 階段 6 靛藍色區塊深色適配 */
+    html[data-theme="dark"] svg rect[stroke="#3730a3"] {
+      stroke: #818cf8;
+    }
+    html[data-theme="dark"] svg path[fill="#eef2ff"] {
+      fill: #232659;
+    }
+    html[data-theme="dark"] svg line[stroke="#c7d2fe"] {
+      stroke: #3730a3;
+    }
+    html[data-theme="dark"] svg text[fill="#312e81"] {
+      fill: #c7d2fe;
+    }
+    /* 獨立測試集物理封存琥珀色旁路深色適配 */
+    html[data-theme="dark"] svg rect[fill="#fffbeb"] {
+      fill: #2b1d08;
+    }
+    html[data-theme="dark"] svg path[stroke="#b45309"],
+    html[data-theme="dark"] svg line[stroke="#b45309"],
+    html[data-theme="dark"] svg rect[stroke="#b45309"] {
+      stroke: #f59e0b;
+    }
+    html[data-theme="dark"] svg path[fill="#b45309"],
+    html[data-theme="dark"] svg text[fill="#b45309"] {
+      fill: #fbbf24;
+    }
+    html[data-theme="dark"] svg text[fill="#92400e"],
+    html[data-theme="dark"] svg text[fill="#78350f"] {
+      fill: #fde68a;
+    }
+    html[data-theme="dark"] svg rect[stroke="#fcd34d"],
+    html[data-theme="dark"] svg line[stroke="#fde68a"] {
+      stroke: #92400e;
+    }
+
+    @media print {
+      .toolbar {
+        display: none;
+      }
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .canvas-wrapper {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 簡約深淺色模式切換列 (列印 PDF 時自動隱藏) -->
+  <div class="toolbar" role="region" aria-label="佈景主題切換">
+    <div class="theme-toggle">
+      <button type="button" class="theme-btn active" data-theme-option="light">淺色模式</button>
+      <button type="button" class="theme-btn" data-theme-option="dark">深色模式</button>
+    </div>
+  </div>
+
+  <!-- 純靜態向量方塊流程圖 (零互動儀表板元件，適合報告截圖與列印) -->
+  <div class="canvas-wrapper">
+    <svg
+      viewBox="0 0 1000 1320"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="NYC Airbnb Risk v2.0 階段 0 至階段 6 專案執行方塊流程圖"
+    >
+      <defs>
+        <!-- 主流程實心箭頭 -->
+        <marker
+          id="arrow-main"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+        </marker>
+
+        <!-- 測試集封存旁路虛線箭頭 -->
+        <marker
+          id="arrow-seal"
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309" />
+        </marker>
+      </defs>
+
+      <!-- 標題區 -->
+      <text x="50" y="38" font-size="20" font-weight="700" fill="#0f172a">
+        NYC Airbnb Risk v2.0 — 專案執行方塊流程圖
+      </text>
+      <text x="50" y="61" font-size="12.5" font-weight="400" fill="#64748b">
+        ML Universal SOP v3.0 (階段 0 至階段 6 端到端防外洩作業流程與核心產出)
+      </text>
+      <line x1="50" y1="74" x2="960" y2="74" stroke="#e2e8f0" stroke-width="1" />
+
+      <!-- ==================== 階段 0 ==================== -->
+      <g id="stage-0">
+        <rect x="50" y="92" width="650" height="116" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" />
+        <path d="M 60 92 H 690 Q 700 92 700 102 V 124 H 50 V 102 Q 50 92 60 92 Z" fill="#f1f5f9" />
+        <line x1="50" y1="124" x2="700" y2="124" stroke="#cbd5e1" stroke-width="1" />
+        <text x="66" y="113" font-size="13.5" font-weight="700" fill="#0f172a">
+          階段 0：環境定錨與工程骨架 (00-01 ~ 00-04)
+        </text>
+        <text x="66" y="146" font-size="12.5" fill="#334155">
+          • 建立單向資料流目錄結構與 .gitignore (data/raw/ 唯讀隔離不入庫)
+        </text>
+        <text x="66" y="169" font-size="12.5" fill="#334155">
+          • 鎖定 Python 3.12、uv 虛擬環境 (uv.lock) 與跨平臺 requirements.txt
+        </text>
+        <text x="66" y="192" font-size="12.5" fill="#334155">
+          • 建置集中式組態檔 configs/config.yaml (seed=42, n_jobs=2) 與 src/utils.py
+        </text>
+      </g>
+
+      <!-- 流程線 0 -> 1 -->
+      <line x1="375" y1="208" x2="375" y2="242" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+
+      <!-- ==================== 階段 1 ==================== -->
+      <g id="stage-1">
+        <rect x="50" y="246" width="650" height="116" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" />
+        <path d="M 60 246 H 690 Q 700 246 700 256 V 278 H 50 V 256 Q 50 246 60 246 Z" fill="#f1f5f9" />
+        <line x1="50" y1="278" x2="700" y2="278" stroke="#cbd5e1" stroke-width="1" />
+        <text x="66" y="267" font-size="13.5" font-weight="700" fill="#0f172a">
+          階段 1：問題定義與邊界鎖定 (01-01 ~ 01-04 · 零偷看原始資料)
+        </text>
+        <text x="66" y="300" font-size="12.5" fill="#334155">
+          • 形式化二元分類任務：is_high_risk (rating &lt; 4.5)，樣本粒度為單一房源
+        </text>
+        <text x="66" y="323" font-size="12.5" fill="#334155">
+          • 鎖定純冷啟動預測點 t0 (上架零評論瞬間)、房東隔離鍵 (host_id) 與敏感切片
+        </text>
+        <text x="66" y="346" font-size="12.5" fill="#334155">
+          • 事前鎖定主指標 PR-AUC、輔助指標 Brier / ROC-AUC 與三層遞進基準線
+        </text>
+      </g>
+
+      <!-- 流程線 1 -> 2 -->
+      <line x1="375" y1="362" x2="375" y2="396" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+
+      <!-- ==================== 階段 2 ==================== -->
+      <g id="stage-2">
+        <rect x="50" y="400" width="650" height="116" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" />
+        <path d="M 60 400 H 690 Q 700 400 700 410 V 432 H 50 V 410 Q 50 400 60 400 Z" fill="#f1f5f9" />
+        <line x1="50" y1="432" x2="700" y2="432" stroke="#cbd5e1" stroke-width="1" />
+        <text x="66" y="421" font-size="13.5" font-weight="700" fill="#0f172a">
+          階段 2：資料字典與切分前外洩排查 (02-01 ~ 02-04 · 唯讀健檢)
+        </text>
+        <text x="66" y="454" font-size="12.5" fill="#334155">
+          • 唯讀驗證 20,758 x 22 結構，建立全 22 欄資料字典 (鎖定 13 項靜態白名單)
+        </text>
+        <text x="66" y="477" font-size="12.5" fill="#334155">
+          • 攔截 name 內嵌 ★ 星等 (82.69%) 直接目標外洩與 4 項事後評論黑名單
+        </text>
+        <text x="66" y="500" font-size="12.5" fill="#334155">
+          • 實證多房源佔比 53.63% 與正類 14.00%，鎖定 StratifiedGroupKFold 切分策略
+        </text>
+      </g>
+
+      <!-- 流程線 2 -> 3 -->
+      <line x1="375" y1="516" x2="375" y2="550" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+
+      <!-- ==================== 階段 3 ==================== -->
+      <g id="stage-3">
+        <rect x="50" y="554" width="650" height="140" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+        <path d="M 60 554 H 690 Q 700 554 700 564 V 586 H 50 V 564 Q 50 554 60 554 Z" fill="#f0fdfa" />
+        <line x1="50" y1="586" x2="700" y2="586" stroke="#99f6e4" stroke-width="1" />
+        <text x="66" y="575" font-size="13.5" font-weight="700" fill="#115e59">
+          階段 3：無外洩切分與端到端特徵管線 (03-01 ~ 03-07)
+        </text>
+        <text x="66" y="608" font-size="12.5" fill="#334155">
+          • 切分前決定性清洗 (Studio / Not specified / license)，分離 3,752 筆冷啟動池
+        </text>
+        <text x="66" y="631" font-size="12.5" fill="#334155">
+          • 依 host_id 執行 StratifiedGroupKFold：訓練集 13,604 筆 / 封存測試集 3,402 筆
+        </text>
+        <text x="66" y="654" font-size="12.5" fill="#334155">
+          • 限訓練集深度 EDA、建構 12 項領域特徵 (37 維)，實證捨棄重抽樣與 PCA 降維
+        </text>
+        <text x="66" y="677" font-size="12.5" fill="#334155">
+          • 封裝 src/features.py 與 artifacts/preprocessor.joblib (一致性誤差 0.0)
+        </text>
+      </g>
+
+      <!-- 流程線 3 -> 4 (主線：僅訓練集進入) -->
+      <line x1="375" y1="694" x2="375" y2="740" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+      <rect x="268" y="707" width="214" height="20" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+      <text x="375" y="721" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">
+        僅使用訓練／驗證集 (n = 13,604)
+      </text>
+
+      <!-- 右側旁路：階段 3 -> 物理唯讀封存測試集 -> 階段 5 -->
+      <g id="sealed-bypass">
+        <!-- 由階段 3 右側拉出虛線至封存方塊頂端 -->
+        <path
+          d="M 700 624 H 856 V 742"
+          fill="none"
+          stroke="#b45309"
+          stroke-width="1.8"
+          stroke-dasharray="6 4"
+          marker-end="url(#arrow-seal)"
+        />
+        <rect x="730" y="613" width="96" height="20" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+        <text x="778" y="627" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">
+          物理隔離封存
+        </text>
+
+        <!-- 獨立測試集封存方塊 (位於階段 4 右側，標示全程零觸碰) -->
+        <rect
+          x="752"
+          y="746"
+          width="208"
+          height="138"
+          rx="10"
+          fill="#fffbeb"
+          stroke="#b45309"
+          stroke-width="1.6"
+          stroke-dasharray="5 3"
+        />
+        <text x="856" y="772" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">
+          獨立封存測試集
+        </text>
+        <line x1="772" y1="784" x2="940" y2="784" stroke="#fde68a" stroke-width="1" />
+        <text x="856" y="806" text-anchor="middle" font-size="12" font-weight="600" fill="#78350f">
+          test_sealed/ (n = 3,402)
+        </text>
+        <text x="856" y="828" text-anchor="middle" font-size="11.5" fill="#92400e">
+          • 2,160 位未見獨立房東
+        </text>
+        <text x="856" y="848" text-anchor="middle" font-size="11.5" fill="#92400e">
+          • 跨集房東交集 = 0
+        </text>
+        <text x="856" y="868" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b45309">
+          • 階段 4 全程唯讀零觸碰
+        </text>
+
+        <!-- 由封存方塊底端拉線至階段 5 右側 -->
+        <path
+          d="M 856 884 V 1004 H 704"
+          fill="none"
+          stroke="#b45309"
+          stroke-width="1.8"
+          stroke-dasharray="6 4"
+          marker-end="url(#arrow-seal)"
+        />
+        <rect x="730" y="993" width="96" height="20" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+        <text x="778" y="1007" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">
+          單次唯讀解封
+        </text>
+      </g>
+
+      <!-- ==================== 階段 4 ==================== -->
+      <g id="stage-4">
+        <rect x="50" y="744" width="650" height="140" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+        <path d="M 60 744 H 690 Q 700 744 700 754 V 776 H 50 V 754 Q 50 744 60 744 Z" fill="#f0fdfa" />
+        <line x1="50" y1="776" x2="700" y2="776" stroke="#99f6e4" stroke-width="1" />
+        <text x="66" y="765" font-size="13.5" font-weight="700" fill="#115e59">
+          階段 4：模型競技、調校與後處理鎖定 (04-01 ~ 04-06)
+        </text>
+        <text x="66" y="798" font-size="12.5" fill="#334155">
+          • 統一 5 折群組分層 CV：確立線性效能底線 PR-AUC = 0.2707 (Dummy 0.1400)
+        </text>
+        <text x="66" y="821" font-size="12.5" fill="#334155">
+          • 五大家族 8 模型初篩，經正則化調校將 XGB / LGB 過擬合落差壓低約 80%
+        </text>
+        <text x="66" y="844" font-size="12.5" fill="#334155">
+          • 定案 SoftBlend (0.5 XGB + 0.5 LGB, CV=0.2892)，保留 uncalibrated 並鎖定 tau=0.165
+        </text>
+        <text x="66" y="867" font-size="12.5" fill="#334155">
+          • 全訓練集重訓匯出 artifacts/best_model.joblib (138.3 KB) 與 18 筆實驗紀錄
+        </text>
+      </g>
+
+      <!-- 流程線 4 -> 5 -->
+      <line x1="375" y1="884" x2="375" y2="930" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+      <rect x="242" y="897" width="266" height="20" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+      <text x="375" y="911" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">
+        移交定案模型產物與鎖定門檻 tau = 0.165
+      </text>
+
+      <!-- ==================== 階段 5 ==================== -->
+      <g id="stage-5">
+        <rect x="50" y="934" width="650" height="140" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+        <path d="M 60 934 H 690 Q 700 934 700 944 V 966 H 50 V 944 Q 50 934 60 934 Z" fill="#f0fdfa" />
+        <line x1="50" y1="966" x2="700" y2="966" stroke="#99f6e4" stroke-width="1" />
+        <text x="66" y="955" font-size="13.5" font-weight="700" fill="#115e59">
+          階段 5：獨立測試單次盲測與 XAI 審查 (05-01 ~ 05-04)
+        </text>
+        <text x="66" y="988" font-size="12.5" fill="#334155">
+          • 單次唯讀盲測 (零反向調校)：PR-AUC=0.2713 (STABLE)、ROC=0.7169、Brier=0.1122
+        </text>
+        <text x="66" y="1011" font-size="12.5" fill="#334155">
+          • 鎖定門檻 tau=0.165：Recall=54.20%、Precision=26.27%、覆核率 28.87%
+        </text>
+        <text x="66" y="1034" font-size="12.5" fill="#334155">
+          • 誤差歸因與公平性切片 (揭露行政區 EOD 44.2%、平價 FPR 47.0%、冷啟動偏移)
+        </text>
+        <text x="66" y="1057" font-size="12.5" fill="#334155">
+          • Permutation + PDP + TreeSHAP (公理誤差 0.000643、衍生貢獻 34.2%、無外洩)
+        </text>
+      </g>
+
+      <!-- 流程線 5 -> 6 -->
+      <line x1="375" y1="1074" x2="375" y2="1120" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+      <rect x="262" y="1087" width="226" height="20" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+      <text x="375" y="1101" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">
+        通過獨立盲測驗證，交接原型部署
+      </text>
+
+      <!-- ==================== 階段 6 ==================== -->
+      <g id="stage-6">
+        <rect x="50" y="1124" width="650" height="140" rx="10" fill="#ffffff" stroke="#3730a3" stroke-width="1.8" />
+        <path d="M 60 1124 H 690 Q 700 1124 700 1134 V 1156 H 50 V 1134 Q 50 1124 60 1124 Z" fill="#eef2ff" />
+        <line x1="50" y1="1156" x2="700" y2="1156" stroke="#c7d2fe" stroke-width="1" />
+        <text x="66" y="1145" font-size="13.5" font-weight="700" fill="#312e81">
+          階段 6：統一推論、雲端部署與零落差驗證 (06-01 ~ 06-04)
+        </text>
+        <text x="66" y="1178" font-size="12.5" fill="#334155">
+          • 封裝統一推論與 t0 硬邊界防呆介面 src/inference.py (7/7 PASS，資源包 183.4 KB)
+        </text>
+        <text x="66" y="1201" font-size="12.5" fill="#334155">
+          • 建置 app.py (單筆 / 即時 TreeSHAP / 批次 CSV / @st.cache_resource) 並上線雲端
+        </text>
+        <text x="66" y="1224" font-size="12.5" fill="#334155">
+          • 8 筆去識別化黃金樣本離線 vs. 線上比對：100% 分類一致、最大誤差 0.00e+00
+        </text>
+        <text x="66" y="1247" font-size="12.5" fill="#334155">
+          • 完成全專案報告章節歸檔總表 docs/project_final_archive.md 與最終結案封存
+        </text>
+      </g>
+
+      <!-- 圖例與頁尾註記 -->
+      <g id="legend">
+        <line x1="50" y1="1294" x2="82" y2="1294" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-main)" />
+        <text x="90" y="1298" font-size="11" fill="#64748b">主要執行流程 (單向資料流)</text>
+
+        <line x1="255" y1="1294" x2="287" y2="1294" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-seal)" />
+        <text x="295" y="1298" font-size="11" fill="#92400e">獨立測試集物理隔離旁路 (零外洩 / 零反向調校)</text>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    // 簡約深淺色主題切換邏輯 (支援記憶使用者偏好與自動偵測系統主題)
+    (function () {
+      const STORAGE_KEY = "nyc_airbnb_sop_theme";
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll(".theme-btn");
+
+      function applyTheme(theme) {
+        const mode = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", mode);
+        buttons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-option") === mode);
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, mode);
+        } catch (err) {
+          // 忽略隱私視窗或 iframe 無法寫入 localStorage 之限制
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.getAttribute("data-theme-option"));
+        });
+      });
+
+      let saved = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY);
+      } catch (err) {
+        saved = null;
+      }
+      const prefersDark =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+</body>
+</html>

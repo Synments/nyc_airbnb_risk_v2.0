@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYC Airbnb Risk v2.0 — 互動式專案執行流程儀表板</title>
+  <!-- 載入 Tailwind CSS 與簡約字體 (Inter + Noto Sans TC) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* 簡約細捲軸樣式 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .stage-node {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .stage-node:hover {
+      transform: translateY(-2px);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 深色模式簡約配色系統 (同步覆蓋靜態與 JS 動態渲染元件) */
+    html.dark body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    html.dark .bg-white,
+    html.dark .bg-white\/90 {
+      background-color: #111827;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70 {
+      background-color: #1e293b;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b;
+    }
+    html.dark .bg-slate-900 {
+      background-color: #14b8a6;
+      color: #042f2e;
+    }
+    html.dark .hover\:bg-slate-800:hover {
+      background-color: #2dd4bf;
+    }
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #334155;
+    }
+    html.dark .hover\:bg-slate-50:hover {
+      background-color: #1e293b;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/90 {
+      border-color: #273549;
+    }
+    html.dark .border-slate-900 {
+      border-color: #2dd4bf;
+    }
+    html.dark .ring-slate-900\/15 {
+      --tw-ring-color: rgba(45, 212, 191, 0.25);
+    }
+    html.dark .text-slate-900 {
+      color: #f8fafc;
+    }
+    html.dark .text-slate-800 {
+      color: #e2e8f0;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1;
+    }
+    html.dark .text-slate-600 {
+      color: #94a3b8;
+    }
+    html.dark .text-slate-500 {
+      color: #94a3b8;
+    }
+    html.dark .text-slate-400 {
+      color: #64748b;
+    }
+    html.dark .bg-teal-50,
+    html.dark .bg-teal-50\/70 {
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    html.dark .border-teal-200 {
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+    html.dark .text-teal-700,
+    html.dark .text-teal-800,
+    html.dark .text-teal-900 {
+      color: #5eead4;
+    }
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-50\/80 {
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+    html.dark .bg-amber-100\/80 {
+      background-color: rgba(245, 158, 11, 0.22);
+    }
+    html.dark .border-amber-200\/80,
+    html.dark .border-amber-200\/90 {
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    html.dark .text-amber-800,
+    html.dark .text-amber-900 {
+      color: #fde68a;
+    }
+    html.dark .bg-indigo-50 {
+      background-color: rgba(99, 102, 241, 0.16);
+    }
+    html.dark .border-indigo-200 {
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+    html.dark .text-indigo-700 {
+      color: #a5b4fc;
+    }
+    html.dark .bg-slate-900\/50 {
+      background-color: rgba(248, 250, 252, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-teal-100 selection:text-teal-900">
+  <!-- 頂部極簡導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+      <!-- 視圖切換按鈕、深淺色模式選擇與公開部署連結 -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
+          <button
+            id="btnViewFlow"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition"
+          >
+            流程圖檢視
+          </button>
+          <button
+            id="btnViewMetrics"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition"
+          >
+            效能演進曲線
+          </button>
+        </div>
+
+        <!-- 深、淺色模式切換控制 -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="深淺色模式選擇">
+          <button
+            id="btnThemeLight"
+            type="button"
+            class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition"
+          >
+            淺色
+          </button>
+          <button
+            id="btnThemeDark"
+            type="button"
+            class="px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition"
+          >
+            深色
+          </button>
+        </div>
+
+        <a
+          href="https://nycairbnbriskv20-jzqwnxkz5wm6q3gvml56ks.streamlit.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-teal-600 text-white hover:bg-teal-700 transition shadow-sm"
+        >
+          <span>線上原型</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- 頂部關鍵 KPI 精簡卡片列 -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs text-slate-500">獨立盲測 PR-AUC (主指標)</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span class="text-2xl font-bold text-slate-900">0.2713</span>
+          <span class="text-xs font-medium text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded-md">STABLE</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">隨機先驗 1.94x (n = 3,402)</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs text-slate-500">輔助指標 ROC-AUC / Brier</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold text-slate-900">0.7169</span>
+          <span class="text-xs text-slate-400">/ 0.1122</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">原生校準 ECE = 0.0182</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs text-slate-500">鎖定門檻 tau = 0.165 攔截率</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span class="text-2xl font-bold text-slate-900">54.20%</span>
+          <span class="text-xs text-slate-500">Recall</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">Precision 26.27% · 覆核 28.87%</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs text-slate-500">跨集防外洩 & 離線線上對照</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span class="text-2xl font-bold text-teal-700">0.00e+00</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">0 位重疊房東 · 8/8 黃金樣本一致</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm col-span-2 lg:col-span-1">
+        <div class="text-xs text-slate-500">雲端定案產物總體積</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span class="text-2xl font-bold text-slate-900">183.4 KB</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-400">SoftBlend (XGB+LGB) · 零 data/ 依賴</div>
+      </div>
+    </section>
+
+    <!-- 視圖 1：互動式專案執行流程圖 + 階段深度檢視面板 -->
+    <div id="viewFlowContainer" class="space-y-5">
+      <!-- 主題視角篩選列 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/80 px-4 py-3 shadow-sm">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-medium text-slate-500 mr-1">焦點視角篩選：</span>
+          <button data-filter="all" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-900 text-white transition">
+            全部階段 (0-6)
+          </button>
+          <button data-filter="leakage" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            防外洩與資料治理
+          </button>
+          <button data-filter="modeling" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            模型演進與指標
+          </button>
+          <button data-filter="xai" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            可解釋性與公平性
+          </button>
+          <button data-filter="deploy" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            工程封裝與部署
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-400 hidden sm:block">
+          提示：點擊流程節點或按鍵盤 ← / → 鍵快速切換階段
+        </div>
+      </div>
+
+      <!-- 主內容雙欄：左側互動流程圖，右側階段深度檢視 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 左側：端到端單向流程圖 (7 欄) -->
+        <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">端到端專案執行流程圖 (單向資料流)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                data/raw/ → data/processed/ → artifacts/ → outputs/ &amp; docs/ → app.py
+              </p>
+            </div>
+            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+              共 7 階段 · 26 張卡片完成
+            </span>
+          </div>
+
+          <!-- 階段 0 -> 階段 2 (切分前準備與外洩排查區) -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span>Phase A · 切分前定錨、零偷看設計與唯讀健檢</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="flowRowA"></div>
+          </div>
+
+          <!-- 向下流向箭頭 -->
+          <div class="flex justify-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
+              <span>鎖定 StratifiedGroupKFold (host_id) 與 13 項 t0 白名單</span>
+              <span>↓</span>
+            </div>
+          </div>
+
+          <!-- 階段 3 -> 階段 4 -> 階段 5 (核心建模與物理隔離閘門) -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+              <span>Phase B · 無外洩切分、建模調校與獨立盲測解封</span>
+            </div>
+
+            <!-- 獨立測試集物理隔離旁路提示條 (Stage 3 -> Stage 5) -->
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200/90 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs text-amber-900">
+                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <span>
+                  <strong>物理唯讀隔離閘門：</strong>階段 3 (`03-01`) 封存 <code class="px-1 py-0.5 bg-amber-100/80 rounded text-[11px]">test_sealed/ (n=3,402)</code>，跳過階段 4 零觸碰，直至階段 5 (`05-01`) 單次唯讀解封
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold text-amber-800 whitespace-nowrap">Stage 3 ➔ Stage 5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="flowRowB"></div>
+          </div>
+
+          <!-- 向下流向箭頭 -->
+          <div class="flex justify-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50/70 border border-teal-200 text-[11px] text-teal-800">
+              <span>移交定案端到端產物 best_model.joblib (138.3 KB) 與鎖定門檻 tau = 0.165</span>
+              <span>↓</span>
+            </div>
+          </div>
+
+          <!-- 階段 6 (線上原型部署與零落差驗收) -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              <span>Phase C · 統一推論、雲端部署與零落差結案</span>
+            </div>
+            <div class="grid grid-cols-1" id="flowRowC"></div>
+          </div>
+        </section>
+
+        <!-- 右側：階段深度檢視面板 (5 欄) -->
+        <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm lg:sticky lg:top-20">
+          <div id="detailPanel" class="fade-in space-y-5">
+            <!-- 由 JavaScript 動態渲染 -->
+          </div>
+
+          <!-- 上一階段 / 下一階段導覽列 -->
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button
+              id="btnPrevStage"
+              type="button"
+              class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+              ← 上一階段
+            </button>
+            <span id="stageCounter" class="text-xs text-slate-400 font-medium">階段 1 / 7</span>
+            <button
+              id="btnNextStage"
+              type="button"
+              class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+              下一階段 →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 視圖 2：效能演進曲線與階段 5/6 摘要對照 -->
+    <section id="viewMetricsContainer" class="hidden space-y-6 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 主指標 PR-AUC 演進長條圖 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">主指標 PR-AUC 跨階段演進軌跡</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                從隨機基準 (0.1400) 逐步推進至調校集成 (0.2892) 與獨立測試集盲測 (0.2713)
+              </p>
+            </div>
+            <span class="text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200">
+              線性底線：0.2707
+            </span>
+          </div>
+
+          <div id="prAucEvolutionBars" class="space-y-3.5 pt-2"></div>
+        </div>
+
+        <!-- 關鍵工程與方法論驗證總表 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <h2 class="text-sm font-semibold text-slate-900">方法論防護與最終驗收摘要</h2>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-semibold text-slate-900">1. 直接目標外洩攔截 (02-03)</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">
+                掃描發現 <code class="bg-white px-1 rounded border border-slate-200">name</code> 欄位有 <strong>82.69% (17,165 筆)</strong> 內嵌 <code class="bg-white px-1 rounded border border-slate-200">★</code> 星等評分，即時強制排除並同步隔離 4 項事後評論黑名單。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-semibold text-slate-900">2. 正則化與過擬合收斂 (04-03)</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">
+                透過樹深、葉權重與 L1/L2 正則化調校，將 XGBoost 與 LightGBM 過擬合落差大幅壓低 <strong>-79.9% / -80.6%</strong>，且產物體積縮小至 <strong>78.2 / 57.9 KB</strong>。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-semibold text-slate-900">3. 可解釋性與公平性透明揭露 (05-02 / 05-03)</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">
+                12 項領域衍生特徵貢獻 <strong>34.20%</strong> TreeSHAP 影響力 (公理誤差 0.000643)；誠實揭露行政區 EOD 44.20%、平價切片 FPR 46.95% 與冷啟動選擇偏誤 (+17.51%)。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200">
+              <div class="font-semibold text-teal-900">4. 離線 vs. 線上零落差驗收 (06-03)</div>
+              <p class="text-teal-800 mt-1 leading-relaxed">
+                8 筆去識別化黃金樣本 (含緊鄰門檻 0.1652 vs. 0.1649 試金石與原始髒值) 於本機 Windows 與雲端 Linux 容器達 <strong>100% 分類一致</strong>、最大機率誤差 <strong>0.00e+00</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
+    NYC Airbnb Risk v2.0 · ML Universal SOP v3.0 全階段結案流程視覺化儀表板
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 全專案階段 0 至階段 6 結構化實證資料 (100% 對齊專案報告與實際輸出)
+    // =========================================================================
+    const STAGES = [
+      {
+        id: 0,
+        code: "Stage 0",
+        row: "A",
+        title: "環境定錨與工程骨架",
+        subtitle: "00-01 ~ 00-04 · Reproducibility & Hygiene",
+        tags: ["leakage", "deploy"],
+        badge: "基礎防線",
+        summary:
+          "建立單向資料流專案目錄、原始資料唯讀隔離與跨平臺套件鎖定環境，確保從實驗到雲端部署具備 100% 可重現性。",
+        metrics: [
+          { label: "Python / 管理工具", value: "3.12 / uv" },
+          { label: "全域隨機種子", value: "seed = 42" },
+          { label: "單機平行上限", value: "n_jobs = 2" },
+          { label: "組態自檢狀態", value: "r1==r2 PASS" }
+        ],
+        cards: [
+          { id: "00-01", desc: "建立標準目錄骨架 (data/raw, processed, src, artifacts, outputs, docs) 與 .gitignore" },
+          { id: "00-02", desc: "設定 data/raw/ 唯讀隔離與 uv 虛擬環境鎖定 (pyproject.toml, uv.lock, requirements.txt)" },
+          { id: "00-03", desc: "建立集中式組態檔 configs/config.yaml 與共用工具模組 src/utils.py (路徑/種子/斷言)" },
+          { id: "00-04", desc: "階段 0 交付物檢核與 GitHub 遠端同步" }
+        ],
+        guardrail: "原始資料與衍生資料嚴格受 .gitignore 隔離，絕不入庫或原地覆寫。",
+        artifacts: ["configs/config.yaml", "src/utils.py", ".gitignore", "requirements.txt", "README.md"]
+      },
+      {
+        id: 1,
+        code: "Stage 1",
+        row: "A",
+        title: "問題定義與邊界鎖定",
+        subtitle: "01-01 ~ 01-04 · Problem Formulation",
+        tags: ["leakage", "modeling"],
+        badge: "零偷看資料",
+        summary:
+          "在尚未開啟原始 CSV 前，先形式化二元分類目標、鎖定純冷啟動預測時間點 (t0)、事前定錨主輔指標與三層基準線。",
+        metrics: [
+          { label: "目標變數定義", value: "rating < 4.5" },
+          { label: "預測時間點 (t0)", value: "上架零評論瞬間" },
+          { label: "唯一主要指標", value: "PR-AUC" },
+          { label: "輔助診斷指標", value: "Brier & ROC-AUC" }
+        ],
+        cards: [
+          { id: "01-01", desc: "形式化研究假說與二元風險任務 is_high_risk (單一房源粒度)" },
+          { id: "01-02", desc: "鎖定純冷啟動 t0 白／黑名單原則、host_id 群組隔離鍵與行政區／定價敏感切片" },
+          { id: "01-03", desc: "分析 FN > FP 不對稱錯誤成本，事前鎖定 PR-AUC 與三層遞進基準線" },
+          { id: "01-04", desc: "彙整研究報告第一章基礎文件 docs/problem_formulation.md" }
+        ],
+        guardrail: "全程零偷看原始資料；事前鎖定主指標並排除不平衡準確率陷阱。",
+        artifacts: ["docs/problem_formulation.md", "docs/01_problem_formulation.md", "docs/01_prediction_boundaries.md", "docs/01_evaluation_metrics.md"]
+      },
+      {
+        id: 2,
+        code: "Stage 2",
+        row: "A",
+        title: "資料字典與切分前外洩排查",
+        subtitle: "02-01 ~ 02-04 · Pre-Split Quality Audit",
+        tags: ["leakage"],
+        badge: "攔截 82.7% 外洩",
+        summary:
+          "首度唯讀載入資料建立全 22 欄資料字典，揭露隱性文字缺失與 name 內嵌星等直接外洩，並實證鎖定 StratifiedGroupKFold。",
+        metrics: [
+          { label: "原始資料規模", value: "20,758 x 22" },
+          { label: "建模 / 冷啟動池", value: "17,006 / 3,752" },
+          { label: "正類不平衡比", value: "14.00% (6.15:1)" },
+          { label: "name 內嵌 ★ 外洩", value: "82.69% (攔截)" }
+        ],
+        cards: [
+          { id: "02-01", desc: "唯讀驗證 UTF-8 與 22 欄結構字典 (13 白名單、4 事後黑名單、1 群組鍵、3 排除)" },
+          { id: "02-02", desc: "切分前品質審計與 5+1 品管圖：多房源房東佔 53.63%，鎖定 StratifiedGroupKFold" },
+          { id: "02-03", desc: "目標品質審查與外洩掃描：攔截 name 內嵌 ★ 與右設限冷啟動分離" },
+          { id: "02-04", desc: "彙整研究報告第二章基礎文件 docs/data_audit_eda.md (7 張合規品管圖)" }
+        ],
+        guardrail: "嚴守切分前防外洩鐵律：零全體數值統計分佈、零 X-y 關聯窺探。",
+        artifacts: ["src/data_inspection.py", "src/pre_split_audit.py", "src/target_leakage_audit.py", "docs/data_audit_eda.md"]
+      },
+      {
+        id: 3,
+        code: "Stage 3",
+        row: "B",
+        title: "無外洩切分與端到端特徵管線",
+        subtitle: "03-01 ~ 03-07 · Split, Deep EDA & Pipeline",
+        tags: ["leakage", "modeling", "deploy"],
+        badge: "物理封存測試集",
+        summary:
+          "執行決定性清洗並物理唯讀封存獨立測試集 (跨集房東交集=0)，於訓練集完成深度 EDA、12 項領域特徵工程與端到端管線封裝。",
+        metrics: [
+          { label: "訓練 / 封存測試", value: "13,604 / 3,402" },
+          { label: "特徵維度擴充", value: "13 原始 → 37 維" },
+          { label: "RF 特徵工程增益", value: "+6.93% PR-AUC" },
+          { label: "管線一致誤差", value: "0.0 (7.8 KB)" }
+        ],
+        cards: [
+          { id: "03-01", desc: "決定性清洗與 StratifiedGroupKFold 切分，test_sealed/ 設唯讀封存 (0 重疊房東)" },
+          { id: "03-02", desc: "嚴格限訓練集深度 EDA：0 共線警報、特例保留高風險 Hotel room (35.6%)" },
+          { id: "03-03", desc: "雙軌防外洩前處理管線 (QuantileClipper + log1p + 折內頻率與折外目標編碼)" },
+          { id: "03-04", desc: "建構 12 項靜態領域特徵 (37 維)，實證捨棄 PCA 降維 (PR-AUC 下滑且損可解釋性)" },
+          { id: "03-05", desc: "對照 5 種不平衡策略：實證重抽樣造成先驗偏移，鎖定 Unweighted + 後續門檻調校" },
+          { id: "03-06/07", desc: "封裝 src/features.py 與 preprocessor.joblib，彙整 docs/feature_engineering_log.md" }
+        ],
+        guardrail: "所有統計參數嚴格限訓練折 .fit()；test_sealed/ 維持 100% 唯讀封存。",
+        artifacts: ["src/clean_and_split.py", "src/features.py", "artifacts/preprocessor.joblib", "docs/feature_engineering_log.md"]
+      },
+      {
+        id: 4,
+        code: "Stage 4",
+        row: "B",
+        title: "模型競技、調校與後處理鎖定",
+        subtitle: "04-01 ~ 04-06 · Modeling & Threshold Lock",
+        tags: ["modeling", "deploy"],
+        badge: "鎖定 tau = 0.165",
+        summary:
+          "於統一 5 折群組分層 CV 下完成三層基準、五大演算法家族 8 模型競技、正則化調校與驗證集門檻鎖定，全訓練集重訓匯出定案產物。",
+        metrics: [
+          { label: "04-01 線性底線", value: "PR-AUC 0.2707" },
+          { label: "定案 SoftBlend CV", value: "PR-AUC 0.2892" },
+          { label: "OOF Brier / ECE", value: "0.1122 / 0.0074" },
+          { label: "定案模型體積", value: "138.3 KB" }
+        ],
+        cards: [
+          { id: "04-01", desc: "統一 5 折 StratifiedGroupKFold 與三層基準線 (Dummy 0.1400 → LogReg 0.2707)" },
+          { id: "04-02", desc: "五大演算法家族 8 候選模型公平初篩，收斂 Boosting 三強 + 線性錨點" },
+          { id: "04-03", desc: "配適診斷與正則化調校：XGBoost (0.2863) 與 LightGBM (0.2837) 過擬合落差降 ~80%" },
+          { id: "04-04", desc: "SoftBlend (0.5 XGB + 0.5 LGB) 奪冠，實證保留 uncalibrated 並鎖定唯一門檻 tau=0.165" },
+          { id: "04-05/06", desc: "18 筆實驗寫入 experiment_log.csv，全訓練集重訓匯出 best_model.joblib" }
+        ],
+        guardrail: "先校準檢核再鎖定門檻；截至本階段結束獨立測試集仍維持零觸碰。",
+        artifacts: ["src/baselines.py", "src/hyperparameter_tuning.py", "src/train_final_model.py", "artifacts/best_model.joblib", "outputs/experiment_log.csv", "docs/modeling_experiments.md"]
+      },
+      {
+        id: 5,
+        code: "Stage 5",
+        row: "B",
+        title: "獨立測試單次盲測與 XAI 審查",
+        subtitle: "05-01 ~ 05-04 · Test Evaluation & XAI",
+        tags: ["modeling", "xai", "leakage"],
+        badge: "STABLE 通過",
+        summary:
+          "首度唯讀解封獨立測試集執行唯一一次最終盲測，並完成敏感屬性公平性切片、高信心誤判歸因、選擇偏誤量化與機率空間 TreeSHAP 解析。",
+        metrics: [
+          { label: "盲測 PR-AUC", value: "0.2713 (CI95)" },
+          { label: "ROC-AUC / Recall", value: "0.7169 / 54.2%" },
+          { label: "SHAP 衍生貢獻", value: "34.20% (無外洩)" },
+          { label: "行政區 EOD 差距", value: "44.20% (揭露)" }
+        ],
+        cards: [
+          { id: "05-01", desc: "單次唯讀解封 test_sealed/ (n=3,402)：PR-AUC 0.2713 (STABLE)、Brier 0.11218" },
+          { id: "05-02", desc: "誤差四象限歸因 (FN 邊界雜訊 32.6%、FP 商業代管 50.7%)、公平性切片與冷啟動偏移" },
+          { id: "05-03", desc: "Permutation + 1D PDP + 精確 TreeSHAP (公理誤差 0.000643，確認無異常捷徑)" },
+          { id: "05-04", desc: "彙整研究報告第五章核心基礎 docs/evaluation_and_xai.md 與 7 張發表級圖表" }
+        ],
+        guardrail: "嚴守單次解封協議、零反向調校 (Zero Reverse Tuning) 與 Attribution != Causality。",
+        artifacts: ["src/evaluate_test.py", "src/error_and_subgroup_analysis.py", "src/explainability.py", "docs/evaluation_and_xai.md"]
+      },
+      {
+        id: 6,
+        code: "Stage 6",
+        row: "C",
+        title: "統一推論、雲端部署與零落差驗證",
+        subtitle: "06-01 ~ 06-04 · Streamlit Deployment & Sign-off",
+        tags: ["deploy", "xai"],
+        badge: "8/8 零落差結案",
+        summary:
+          "封裝統一推論與防呆引擎並部署至 Streamlit Community Cloud，以 8 筆去識別化黃金樣本實證本機與雲端 100% 零推論落差，完成全專案歸檔。",
+        metrics: [
+          { label: "推論防呆自檢", value: "7/7 PASS" },
+          { label: "黃金樣本一致度", value: "100% (8/8)" },
+          { label: "最大機率誤差", value: "0.00e+00" },
+          { label: "雲端資源包", value: "183.4 KB" }
+        ],
+        cards: [
+          { id: "06-01", desc: "建立 src/inference.py 統一推論介面、t0 硬邊界防呆與零 data/ 雲端輔助產物" },
+          { id: "06-02", desc: "建置 app.py (單筆/即時 TreeSHAP/批次 CSV/@st.cache_resource) 並上線 Streamlit Cloud" },
+          { id: "06-03", desc: "以 8 筆去識別化黃金樣本 (含 0.1652 vs 0.1649) 驗證離線與線上 0.00e+00 零落差" },
+          { id: "06-04", desc: "完成全專案報告章節歸檔總表 docs/project_final_archive.md 與最終結案推送" }
+        ],
+        guardrail: "前端零重複前處理邏輯、嚴格沿用鎖定門檻 tau = 0.165、零原始資料入庫。",
+        artifacts: ["src/inference.py", "app.py", "src/verify_golden_samples.py", "docs/deployment_verification.md", "docs/project_final_archive.md"]
+      }
+    ];
+
+    // PR-AUC 跨階段演進資料
+    const PR_EVOLUTION = [
+      { label: "04-01 Dummy Prior (隨機基準)", score: 0.1400, note: "正類先驗下界 (Acc=86% 陷阱)", color: "bg-slate-400" },
+      { label: "04-01 Heuristic Rules (3 條靜態規則)", score: 0.2179, note: "+0.0779 驗證靜態白名單訊號", color: "bg-amber-400" },
+      { label: "04-01 LogReg Base 25d (線性效能底線)", score: 0.2707, note: "階段 4 線性比較底線", color: "bg-sky-500" },
+      { label: "04-03 LightGBM Tuned (5-Fold CV)", score: 0.2837, note: "過擬合落差降 -80.6% · ROC 0.7023", color: "bg-teal-500" },
+      { label: "04-03 XGBoost Tuned (5-Fold CV)", score: 0.2863, note: "過擬合落差降 -79.9% · Brier 0.1125", color: "bg-teal-600" },
+      { label: "04-04 SoftBlend (0.5 XGB + 0.5 LGB, CV)", score: 0.2892, note: "驗證集冠軍 · 鎖定 uncalibrated + tau=0.165", color: "bg-emerald-600" },
+      { label: "05-01 Independent Sealed Test (n=3,402)", score: 0.2713, note: "單次盲測 STABLE (Boot CI95: [0.2394, 0.3074])", color: "bg-indigo-600" }
+    ];
+
+    // 狀態管理
+    let activeStageId = 0;
+    let activeFilter = "all";
+
+    // 建立單一流程節點卡片
+    function createStageNodeHTML(stage) {
+      const isSelected = stage.id === activeStageId;
+      const isDimmed = activeFilter !== "all" && !stage.tags.includes(activeFilter);
+
+      const baseRing = isSelected
+        ? "border-slate-900 ring-2 ring-slate-900/15 bg-slate-50/70 shadow-md"
+        : "border-slate-200/90 bg-white hover:border-slate-400 shadow-sm";
+      const opacityCls = isDimmed ? "opacity-35 grayscale-[40%]" : "opacity-100";
+
+      const accentBadge =
+        stage.row === "C"
+          ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+          : stage.row === "B"
+          ? "bg-teal-50 text-teal-700 border-teal-200"
+          : "bg-slate-100 text-slate-700 border-slate-200";
+
+      return `
+        <button
+          type="button"
+          data-stage-id="${stage.id}"
+          class="stage-node text-left w-full rounded-xl border p-3.5 ${baseRing} ${opacityCls} focus:outline-none"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold tracking-wide uppercase ${
+              isSelected ? "text-slate-900" : "text-slate-500"
+            }">${stage.code}</span>
+            <span class="px-2 py-0.5 text-[10px] font-medium rounded-full border ${accentBadge}">
+              ${stage.badge}
+            </span>
+          </div>
+          <div class="mt-1.5 text-sm font-semibold text-slate-900 leading-snug">
+            ${stage.title}
+          </div>
+          <div class="mt-1 text-[11px] text-slate-500 truncate">
+            ${stage.subtitle}
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">${stage.metrics[0].label}</span>
+            <span class="font-semibold text-slate-700">${stage.metrics[0].value}</span>
+          </div>
+        </button>
+      `;
+    }
+
+    // 渲染左側流程圖三層列
+    function renderFlowDiagram() {
+      const rowA = document.getElementById("flowRowA");
+      const rowB = document.getElementById("flowRowB");
+      const rowC = document.getElementById("flowRowC");
+
+      rowA.innerHTML = STAGES.filter((s) => s.row === "A").map(createStageNodeHTML).join("");
+      rowB.innerHTML = STAGES.filter((s) => s.row === "B").map(createStageNodeHTML).join("");
+      rowC.innerHTML = STAGES.filter((s) => s.row === "C").map(createStageNodeHTML).join("");
+
+      document.querySelectorAll(".stage-node").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeStageId = Number(btn.getAttribute("data-stage-id"));
+          renderAll();
+        });
+      });
+    }
+
+    // 渲染右側階段深度檢視面板
+    function renderDetailPanel() {
+      const stage = STAGES[activeStageId];
+      const panel = document.getElementById("detailPanel");
+
+      const metricsHTML = stage.metrics
+        .map(
+          (m) => `
+          <div class="rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2.5">
+            <div class="text-[11px] text-slate-500">${m.label}</div>
+            <div class="text-sm font-semibold text-slate-900 mt-0.5">${m.value}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      const cardsHTML = stage.cards
+        .map(
+          (c) => `
+          <li class="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+            <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold shrink-0 mt-0.5">
+              ${c.id}
+            </span>
+            <span>${c.desc}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      const artifactsHTML = stage.artifacts
+        .map(
+          (a) => `
+          <span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] border border-slate-200/80">
+            ${a}
+          </span>
+        `
+        )
+        .join("");
+
+      panel.classList.remove("fade-in");
+      void panel.offsetWidth; // 觸發輕量動畫重繪
+      panel.classList.add("fade-in");
+
+      panel.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">${stage.code}</span>
+            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              ${stage.badge}
+            </span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">${stage.title}</h3>
+          <p class="text-xs text-slate-500 mt-0.5">${stage.subtitle}</p>
+          <p class="text-xs text-slate-600 mt-3 leading-relaxed">${stage.summary}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          ${metricsHTML}
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-slate-900">階段卡片執行明細</div>
+          <ul class="space-y-2">${cardsHTML}</ul>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 text-xs text-amber-900">
+          <span class="font-semibold">邊界防護守則：</span>${stage.guardrail}
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-slate-900">核心交付物與產物清冊</div>
+          <div class="flex flex-wrap gap-1.5">${artifactsHTML}</div>
+        </div>
+      `;
+
+      document.getElementById("stageCounter").textContent = `階段 ${activeStageId + 1} / ${STAGES.length}`;
+      document.getElementById("btnPrevStage").disabled = activeStageId === 0;
+      document.getElementById("btnNextStage").disabled = activeStageId === STAGES.length - 1;
+    }
+
+    // 渲染效能演進長條圖
+    function renderPrEvolution() {
+      const container = document.getElementById("prAucEvolutionBars");
+      const maxScore = 0.32;
+      const floorPct = (0.2707 / maxScore) * 100;
+
+      container.innerHTML = PR_EVOLUTION.map((item) => {
+        const widthPct = Math.min((item.score / maxScore) * 100, 100).toFixed(1);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-medium text-slate-800">${item.label}</span>
+              <span class="font-bold text-slate-900 tabular-nums">${item.score.toFixed(4)}</span>
+            </div>
+            <div class="relative w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${item.color} rounded-full transition-all duration-500" style="width: ${widthPct}%"></div>
+              <div
+                class="absolute top-0 bottom-0 w-0.5 bg-slate-900/50"
+                style="left: ${floorPct.toFixed(1)}%"
+                title="04-01 Linear Floor: 0.2707"
+              ></div>
+            </div>
+            <div class="text-[11px] text-slate-500">${item.note}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderFlowDiagram();
+      renderDetailPanel();
+    }
+
+    // 綁定互動控制事件
+    document.getElementById("btnPrevStage").addEventListener("click", () => {
+      if (activeStageId > 0) {
+        activeStageId -= 1;
+        renderAll();
+      }
+    });
+
+    document.getElementById("btnNextStage").addEventListener("click", () => {
+      if (activeStageId < STAGES.length - 1) {
+        activeStageId += 1;
+        renderAll();
+      }
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeFilter = pill.getAttribute("data-filter");
+        document.querySelectorAll(".filter-pill").forEach((p) => {
+          const isAct = p.getAttribute("data-filter") === activeFilter;
+          p.className = isAct
+            ? "filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-900 text-white transition"
+            : "filter-pill px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+        });
+        renderFlowDiagram();
+      });
+    });
+
+    // 視圖切換 (流程圖 vs. 效能演進曲線)
+    const btnFlow = document.getElementById("btnViewFlow");
+    const btnMetrics = document.getElementById("btnViewMetrics");
+    const flowContainer = document.getElementById("viewFlowContainer");
+    const metricsContainer = document.getElementById("viewMetricsContainer");
+
+    btnFlow.addEventListener("click", () => {
+      flowContainer.classList.remove("hidden");
+      metricsContainer.classList.add("hidden");
+      btnFlow.className = "px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition";
+      btnMetrics.className = "px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition";
+    });
+
+    btnMetrics.addEventListener("click", () => {
+      flowContainer.classList.add("hidden");
+      metricsContainer.classList.remove("hidden");
+      btnMetrics.className = "px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition";
+      btnFlow.className = "px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition";
+    });
+
+    // 鍵盤左右鍵切換階段
+    document.addEventListener("keydown", (e) => {
+      if (flowContainer.classList.contains("hidden")) return;
+      if (e.key === "ArrowRight" && activeStageId < STAGES.length - 1) {
+        activeStageId += 1;
+        renderAll();
+      } else if (e.key === "ArrowLeft" && activeStageId > 0) {
+        activeStageId -= 1;
+        renderAll();
+      }
+    });
+
+    // 深、淺色模式切換與偏好記憶
+    const THEME_STORAGE_KEY = "nyc_airbnb_sop_theme";
+    const btnThemeLight = document.getElementById("btnThemeLight");
+    const btnThemeDark = document.getElementById("btnThemeDark");
+
+    function applyDashboardTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      btnThemeLight.className = isDark
+        ? "px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition"
+        : "px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition";
+      btnThemeDark.className = isDark
+        ? "px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition"
+        : "px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition";
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+      } catch (err) {
+        // 忽略受限環境無法存取 localStorage
+      }
+    }
+
+    btnThemeLight.addEventListener("click", () => applyDashboardTheme("light"));
+    btnThemeDark.addEventListener("click", () => applyDashboardTheme("dark"));
+
+    // 初始化畫面與佈景主題
+    window.addEventListener("DOMContentLoaded", () => {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (err) {
+        savedTheme = null;
+      }
+      const prefersDark =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyDashboardTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      renderAll();
+      renderPrEvolution();
+    });
+  </script>
+</body>
+</html>
